@@ -786,6 +786,73 @@
       .sheet.is-open { transform: translate(-50%, 0); }
       .cta { padding-left: max(16px, calc((100% - var(--max)) / 2)); padding-right: max(16px, calc((100% - var(--max)) / 2)); }
     }
+      .rail-card[data-detail] { cursor: pointer; }
+    .rail-card[data-detail] figcaption::after {
+      content: "查看完整介紹 →";
+      display: block;
+      margin-top: 6px;
+      color: var(--accent-dark);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    #detailPage {
+      position: fixed; inset: 0; z-index: 80;
+      background: var(--bg);
+      overflow: auto;
+      display: none;
+    }
+    #detailPage.is-open { display: block; }
+    .detail-top {
+      position: sticky; top: 0; z-index: 2;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px;
+      padding: calc(10px + env(safe-area-inset-top)) 16px 10px;
+      background: rgba(247,244,239,0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .detail-back {
+      border: 0; background: transparent; color: var(--ink);
+      font: inherit; font-weight: 700; padding: 6px 0; cursor: pointer;
+    }
+    .detail-count { color: var(--ink-muted); font-size: 13px; font-weight: 700; }
+    .detail-wrap { max-width: 760px; margin: 0 auto; padding: 16px 16px 48px; }
+    .detail-kicker { color: var(--accent-dark); font-size: 12px; font-weight: 700; letter-spacing: .08em; }
+    .detail-wrap h1 { font-family: var(--serif); font-size: 28px; line-height: 1.3; margin: 6px 0 8px; }
+    .detail-lead { color: var(--ink-soft); margin: 0 0 14px; }
+    .detail-cover { width: 100%; border-radius: 18px; display: block; aspect-ratio: 4/3; object-fit: cover; background: #eee; cursor: zoom-in; }
+    .gallery-swipe {
+      display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory;
+      margin: 12px -16px 0; padding: 0 16px 6px; -webkit-overflow-scrolling: touch;
+    }
+    .gallery-swipe img {
+      flex: 0 0 78%; scroll-snap-align: start;
+      height: 210px; object-fit: cover; border-radius: 14px; cursor: zoom-in; background: #eee;
+    }
+    .thumb-strip { display: flex; gap: 8px; overflow-x: auto; margin-top: 10px; padding-bottom: 4px; }
+    .thumb-strip button { border: 2px solid transparent; padding: 0; border-radius: 10px; background: none; cursor: pointer; }
+    .thumb-strip button.is-active { border-color: var(--accent); }
+    .thumb-strip img { width: 64px; height: 64px; object-fit: cover; border-radius: 8px; display: block; }
+    .detail-sec { margin-top: 22px; }
+    .detail-sec h2 { font-family: var(--serif); font-size: 18px; margin: 0 0 8px; }
+    .detail-sec p { margin: 0; color: var(--ink-soft); }
+    .detail-sec ul { margin: 0; padding-left: 1.15em; color: var(--ink-soft); }
+    .detail-sec li { margin: 4px 0; }
+    .info-grid { display: grid; gap: 8px; }
+    .info-grid div { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+    .info-grid span { display: block; color: var(--ink-muted); font-size: 12px; font-weight: 700; }
+    .official-btn {
+      display: inline-flex; margin-top: 18px; padding: 12px 16px; border-radius: 999px;
+      background: var(--ink); color: #fff; text-decoration: none; font-weight: 700;
+    }
+    .detail-nav { display: flex; gap: 10px; margin-top: 28px; }
+    .detail-nav button {
+      flex: 1; border: 1px solid var(--line-strong); background: var(--surface);
+      border-radius: 14px; padding: 12px 10px; font: inherit; font-weight: 700; cursor: pointer; text-align: left;
+    }
+    .detail-nav button:disabled { opacity: .4; cursor: default; }
+    .detail-nav small { display: block; color: var(--ink-muted); font-weight: 500; }
+
   </style>
 </head>
 <body>
@@ -834,11 +901,11 @@
           <div class="counter" data-counter>1 / 5</div>
         </div>
         <div class="rail atmo-rail" data-rail>
-          <figure class="rail-card"><img src="images/a-atmo-keyaki.jpg" alt="六本木之丘櫸坂通與東京鐵塔" loading="lazy" /><figcaption><strong>六本木之丘・櫸坂通</strong><span class="note">林蔭大道與東京鐵塔同框的都會街景</span></figcaption></figure>
-          <figure class="rail-card"><img src="images/a-atmo-mori.jpg" alt="森美術館《森万里子：燦燦》展場大型作品" loading="lazy" /><figcaption><strong>森美術館《森万里子：燦燦》</strong><span class="note">東京展場裡的大型繪畫，色彩柔和、空間開闊</span></figcaption></figure>
-          <figure class="rail-card"><img src="images/a-atmo-mori3.jpg" alt="森美術館《森万里子：燦燦》粉色光影投影" loading="lazy" /><figcaption><strong>《燦燦》光影空間</strong><span class="note">粉色海面與落日投影，適合慢慢看的展間</span></figcaption></figure>
-          <figure class="rail-card"><img src="images/a-atmo-tsutaya-cafe.jpg" alt="六本木蔦屋書店咖啡座" loading="lazy" /><figcaption><strong>六本木蔦屋書店</strong><span class="note">書架旁的咖啡座，晚上也能坐下來休息</span></figcaption></figure>
-          <figure class="rail-card"><img src="images/a-atmo-midtown.jpg" alt="東京中城建築外觀" loading="lazy" /><figcaption><strong>東京中城</strong><span class="note">玻璃帷幕與綠樹中庭，延伸逛街的質感街區</span></figcaption></figure>
+          <figure data-detail="a-atmo-keyaki" class="rail-card"><img src="images/a-atmo-keyaki.jpg" alt="六本木之丘櫸坂通與東京鐵塔" loading="lazy" /><figcaption><strong>六本木之丘・櫸坂通</strong><span class="note">林蔭大道與東京鐵塔同框的都會街景</span></figcaption></figure>
+          <figure data-detail="a-atmo-mori" class="rail-card"><img src="images/a-atmo-mori.jpg" alt="森美術館《森万里子：燦燦》展場大型作品" loading="lazy" /><figcaption><strong>森美術館《森万里子：燦燦》</strong><span class="note">東京展場裡的大型繪畫，色彩柔和、空間開闊</span></figcaption></figure>
+          <figure data-detail="a-atmo-mori3" class="rail-card"><img src="images/a-atmo-mori3.jpg" alt="森美術館《森万里子：燦燦》粉色光影投影" loading="lazy" /><figcaption><strong>《燦燦》光影空間</strong><span class="note">粉色海面與落日投影，適合慢慢看的展間</span></figcaption></figure>
+          <figure data-detail="a-atmo-tsutaya" class="rail-card"><img src="images/a-atmo-tsutaya-cafe.jpg" alt="六本木蔦屋書店咖啡座" loading="lazy" /><figcaption><strong>六本木蔦屋書店</strong><span class="note">書架旁的咖啡座，晚上也能坐下來休息</span></figcaption></figure>
+          <figure data-detail="a-atmo-midtown" class="rail-card"><img src="images/a-atmo-midtown.jpg" alt="東京中城建築外觀" loading="lazy" /><figcaption><strong>東京中城</strong><span class="note">玻璃帷幕與綠樹中庭，延伸逛街的質感街區</span></figcaption></figure>
         </div>
       </section>
 
@@ -854,15 +921,15 @@
         </div>
         <div class="chips" data-chips></div>
         <div class="rail shop-rail" data-shop-rail>
-          <figure class="rail-card shop-card" data-cat="女裝"><div class="photo-wrap"><img src="images/a-shop-plage.jpg" alt="Plage 六本木ヒルズ店內" loading="lazy" /><span class="badge">女裝</span></div><figcaption><strong>Plage 六本木ヒルズ</strong><span class="note">West Walk 3F，柔和色調的大人系日常服</span></figcaption></figure>
-          <figure class="rail-card shop-card" data-cat="女裝"><div class="photo-wrap"><img src="images/a-shop-estnation.jpg" alt="ESTNATION 六本木ヒルズ店內" loading="lazy" /><span class="badge">女裝</span></div><figcaption><strong>ESTNATION 六本木</strong><span class="note">Hillside 1–2F，剪裁俐落的質感女裝大店</span></figcaption></figure>
-          <figure class="rail-card shop-card" data-cat="女裝"><div class="photo-wrap"><img src="images/a-shop-beams.jpg" alt="BEAMS 六本木ヒルズ店面" loading="lazy" /><span class="badge">女裝</span></div><figcaption><strong>BEAMS 六本木ヒルズ</strong><span class="note">West Walk 2–3F 旗艦店，女裝樓層選擇完整</span></figcaption></figure>
-          <figure class="rail-card shop-card" data-cat="女裝"><div class="photo-wrap"><img src="images/a-shop-ua.jpg" alt="UNITED ARROWS 六本木ヒルズ店入口" loading="lazy" /><span class="badge">女裝</span></div><figcaption><strong>UNITED ARROWS 六本木ヒルズ</strong><span class="note">West Walk 2–3F，大人系日系女裝選物</span></figcaption></figure>
-          <figure class="rail-card shop-card" data-cat="女裝"><div class="photo-wrap"><img src="images/a-shop-adore.jpg" alt="ADORE 六本木ヒルズ店面" loading="lazy" /><span class="badge">女裝</span></div><figcaption><strong>ADORE 六本木ヒルズ</strong><span class="note">West Walk 3F，線條乾淨的成熟女性服裝</span></figcaption></figure>
-          <figure class="rail-card shop-card" data-cat="女裝"><div class="photo-wrap"><img src="images/a-shop-ebure.jpg" alt="ebure 六本木ヒルズ店面" loading="lazy" /><span class="badge">女裝</span></div><figcaption><strong>ebure 六本木ヒルズ</strong><span class="note">West Walk 3F，柔和色調的成熟女性服裝</span></figcaption></figure>
-          <figure class="rail-card shop-card" data-cat="香氛美妝"><div class="photo-wrap"><img src="images/a-shop-aesop.jpg" alt="Aesop 東京中城形象照" loading="lazy" /><span class="badge">香氛美妝</span></div><figcaption><strong>Aesop 東京中城</strong><span class="note">木質調香氛與保養，適合慢慢試香</span></figcaption></figure>
-          <figure class="rail-card shop-card" data-cat="香氛美妝"><div class="photo-wrap"><img src="images/a-shop-uka.jpg" alt="uka 東京中城店內" loading="lazy" /><span class="badge">香氛美妝</span></div><figcaption><strong>uka 東京中城</strong><span class="note">美甲、護髮與香氛保養的白色空間</span></figcaption></figure>
-          <figure class="rail-card shop-card" data-cat="選物伴手禮"><div class="photo-wrap"><img src="images/a-shop-nakagawa.jpg" alt="中川政七商店 東京中城選物" loading="lazy" /><span class="badge">選物伴手禮</span></div><figcaption><strong>中川政七商店 東京中城</strong><span class="note">和風生活選物，適合挑質感小禮物</span></figcaption></figure>
+          <figure data-detail="a-shop-plage" class="rail-card shop-card" data-cat="女裝"><div class="photo-wrap"><img src="images/a-shop-plage.jpg" alt="Plage 六本木ヒルズ店內" loading="lazy" /><span class="badge">女裝</span></div><figcaption><strong>Plage 六本木ヒルズ</strong><span class="note">West Walk 3F，柔和色調的大人系日常服</span></figcaption></figure>
+          <figure data-detail="a-shop-estnation" class="rail-card shop-card" data-cat="女裝"><div class="photo-wrap"><img src="images/a-shop-estnation.jpg" alt="ESTNATION 六本木ヒルズ店內" loading="lazy" /><span class="badge">女裝</span></div><figcaption><strong>ESTNATION 六本木</strong><span class="note">Hillside 1–2F，剪裁俐落的質感女裝大店</span></figcaption></figure>
+          <figure data-detail="a-shop-beams" class="rail-card shop-card" data-cat="女裝"><div class="photo-wrap"><img src="images/a-shop-beams.jpg" alt="BEAMS 六本木ヒルズ店面" loading="lazy" /><span class="badge">女裝</span></div><figcaption><strong>BEAMS 六本木ヒルズ</strong><span class="note">West Walk 2–3F 旗艦店，女裝樓層選擇完整</span></figcaption></figure>
+          <figure data-detail="a-shop-ua" class="rail-card shop-card" data-cat="女裝"><div class="photo-wrap"><img src="images/a-shop-ua.jpg" alt="UNITED ARROWS 六本木ヒルズ店入口" loading="lazy" /><span class="badge">女裝</span></div><figcaption><strong>UNITED ARROWS 六本木ヒルズ</strong><span class="note">West Walk 2–3F，大人系日系女裝選物</span></figcaption></figure>
+          <figure data-detail="a-shop-adore" class="rail-card shop-card" data-cat="女裝"><div class="photo-wrap"><img src="images/a-shop-adore.jpg" alt="ADORE 六本木ヒルズ店面" loading="lazy" /><span class="badge">女裝</span></div><figcaption><strong>ADORE 六本木ヒルズ</strong><span class="note">West Walk 3F，線條乾淨的成熟女性服裝</span></figcaption></figure>
+          <figure data-detail="a-shop-ebure" class="rail-card shop-card" data-cat="女裝"><div class="photo-wrap"><img src="images/a-shop-ebure.jpg" alt="ebure 六本木ヒルズ店面" loading="lazy" /><span class="badge">女裝</span></div><figcaption><strong>ebure 六本木ヒルズ</strong><span class="note">West Walk 3F，柔和色調的成熟女性服裝</span></figcaption></figure>
+          <figure data-detail="a-shop-aesop" class="rail-card shop-card" data-cat="香氛美妝"><div class="photo-wrap"><img src="images/a-shop-aesop.jpg" alt="Aesop 東京中城形象照" loading="lazy" /><span class="badge">香氛美妝</span></div><figcaption><strong>Aesop 東京中城</strong><span class="note">木質調香氛與保養，適合慢慢試香</span></figcaption></figure>
+          <figure data-detail="a-shop-uka" class="rail-card shop-card" data-cat="香氛美妝"><div class="photo-wrap"><img src="images/a-shop-uka.jpg" alt="uka 東京中城店內" loading="lazy" /><span class="badge">香氛美妝</span></div><figcaption><strong>uka 東京中城</strong><span class="note">美甲、護髮與香氛保養的白色空間</span></figcaption></figure>
+          <figure data-detail="a-shop-nakagawa" class="rail-card shop-card" data-cat="選物伴手禮"><div class="photo-wrap"><img src="images/a-shop-nakagawa.jpg" alt="中川政七商店 東京中城選物" loading="lazy" /><span class="badge">選物伴手禮</span></div><figcaption><strong>中川政七商店 東京中城</strong><span class="note">和風生活選物，適合挑質感小禮物</span></figcaption></figure>
         </div>
         <div class="shop-tools"><button type="button" class="text-btn" data-expand>展開全部</button></div>
       </section>
@@ -1013,11 +1080,11 @@
           <div class="counter" data-counter>1 / 5</div>
         </div>
         <div class="rail atmo-rail" data-rail>
-          <figure class="rail-card"><img src="images/b-atmo-avenue.jpg" alt="表參道林蔭道與沿街店面" loading="lazy" /><figcaption><strong>表參道林蔭大道</strong><span class="note">櫸木與玻璃店面交織的時尚街區</span></figcaption></figure>
-          <figure class="rail-card"><img src="images/b-atmo-spiral.jpg" alt="表參道之丘挑高中庭與階梯" loading="lazy" /><figcaption><strong>表參道之丘・螺旋中庭</strong><span class="note">安藤忠雄設計的坡道與天光中庭</span></figcaption></figure>
-          <figure class="rail-card"><img src="images/b-atmo-watari.jpg" alt="Watari-um 美術館外觀" loading="lazy" /><figcaption><strong>Watari-um 美術館</strong><span class="note">紫白條紋外牆的當代美術館，當期為建築展</span></figcaption></figure>
-          <figure class="rail-card"><img src="images/b-atmo-aoyama-street.jpg" alt="南青山沿街精品與選物店" loading="lazy" /><figcaption><strong>南青山精品巷弄</strong><span class="note">巷弄間的獨立店面，步調比較安靜</span></figcaption></figure>
-          <figure class="rail-card"><img src="images/b-atmo-okamoto.jpg" alt="岡本太郎紀念館工作室內部" loading="lazy" /><figcaption><strong>岡本太郎紀念館</strong><span class="note">工作室裡的雕塑與畫作，南青山的藝文停留點</span></figcaption></figure>
+          <figure data-detail="b-atmo-avenue" class="rail-card"><img src="images/b-atmo-avenue.jpg" alt="表參道林蔭道與沿街店面" loading="lazy" /><figcaption><strong>表參道林蔭大道</strong><span class="note">櫸木與玻璃店面交織的時尚街區</span></figcaption></figure>
+          <figure data-detail="b-atmo-spiral" class="rail-card"><img src="images/b-atmo-spiral.jpg" alt="表參道之丘挑高中庭與階梯" loading="lazy" /><figcaption><strong>表參道之丘・螺旋中庭</strong><span class="note">安藤忠雄設計的坡道與天光中庭</span></figcaption></figure>
+          <figure data-detail="b-atmo-watari" class="rail-card"><img src="images/b-atmo-watari.jpg" alt="Watari-um 美術館外觀" loading="lazy" /><figcaption><strong>Watari-um 美術館</strong><span class="note">紫白條紋外牆的當代美術館，當期為建築展</span></figcaption></figure>
+          <figure data-detail="b-atmo-aoyama" class="rail-card"><img src="images/b-atmo-aoyama-street.jpg" alt="南青山沿街精品與選物店" loading="lazy" /><figcaption><strong>南青山精品巷弄</strong><span class="note">巷弄間的獨立店面，步調比較安靜</span></figcaption></figure>
+          <figure data-detail="b-atmo-okamoto" class="rail-card"><img src="images/b-atmo-okamoto.jpg" alt="岡本太郎紀念館工作室內部" loading="lazy" /><figcaption><strong>岡本太郎紀念館</strong><span class="note">工作室裡的雕塑與畫作，南青山的藝文停留點</span></figcaption></figure>
         </div>
       </section>
 
@@ -1033,15 +1100,15 @@
         </div>
         <div class="chips" data-chips></div>
         <div class="rail shop-rail" data-shop-rail>
-          <figure class="rail-card shop-card" data-cat="女裝"><div class="photo-wrap"><img src="images/b-shop-clane.jpg" alt="CLANE 表參道ヒルズ店面" loading="lazy" /><span class="badge">女裝</span></div><figcaption><strong>CLANE 表參道ヒルズ</strong><span class="note">本館 B1F，松本惠奈主理的人氣日系女裝</span></figcaption></figure>
-          <figure class="rail-card shop-card" data-cat="女裝"><div class="photo-wrap"><img src="images/b-shop-fray.jpg" alt="FRAY I.D 表參道ヒルズ店內" loading="lazy" /><span class="badge">女裝</span></div><figcaption><strong>FRAY I.D 表參道ヒルズ</strong><span class="note">本館 B1F，都會感的優雅女裝</span></figcaption></figure>
-          <figure class="rail-card shop-card" data-cat="女裝"><div class="photo-wrap"><img src="images/b-shop-celford.jpg" alt="CELFORD 表參道ヒルズ店內" loading="lazy" /><span class="badge">女裝</span></div><figcaption><strong>CELFORD 表參道ヒルズ</strong><span class="note">本館 B1F，精緻洋裝與輕正式穿搭</span></figcaption></figure>
-          <figure class="rail-card shop-card" data-cat="女裝"><div class="photo-wrap"><img src="images/b-shop-miesrohe.jpg" alt="MIESROHE 表參道ヒルズ店內" loading="lazy" /><span class="badge">女裝</span></div><figcaption><strong>MIESROHE 表參道ヒルズ</strong><span class="note">本館 B1F，大人感的簡約女裝</span></figcaption></figure>
-          <figure class="rail-card shop-card" data-cat="女裝"><div class="photo-wrap"><img src="images/b-shop-emmi.jpg" alt="emmi 表參道ヒルズ店內" loading="lazy" /><span class="badge">女裝</span></div><figcaption><strong>emmi 表參道ヒルズ</strong><span class="note">本館 B2F，簡約休閒的大人系女裝</span></figcaption></figure>
-          <figure class="rail-card shop-card" data-cat="女裝"><div class="photo-wrap"><img src="images/b-shop-edition.jpg" alt="EDITION 表參道ヒルズ店內" loading="lazy" /><span class="badge">女裝</span></div><figcaption><strong>EDITION 表參道ヒルズ</strong><span class="note">本館 2F，TOMORROWLAND 的質感女裝選物</span></figcaption></figure>
-          <figure class="rail-card shop-card" data-cat="香氛美妝"><div class="photo-wrap"><img src="images/b-shop-cosme.jpg" alt="Cosme Kitchen OMOTESANDO 店面" loading="lazy" /><span class="badge">香氛美妝</span></div><figcaption><strong>Cosme Kitchen 表參道</strong><span class="note">南青山 3 丁目，表參道站步行約 1 分鐘的有機美妝</span></figcaption></figure>
-          <figure class="rail-card shop-card" data-cat="香氛美妝"><div class="photo-wrap"><img src="images/b-shop-shiro.jpg" alt="SHIRO 表參道本店室內" loading="lazy" /><span class="badge">香氛美妝</span></div><figcaption><strong>SHIRO 表參道本店</strong><span class="note">神宮前 5 丁目，人氣香氛與保養的表參道本店</span></figcaption></figure>
-          <figure class="rail-card shop-card" data-cat="香氛美妝"><div class="photo-wrap"><img src="images/b-shop-dior.jpg" alt="House of Dior Beauty 表參道ヒルズ" loading="lazy" /><span class="badge">香氛美妝</span></div><figcaption><strong>Dior Beauty 表參道ヒルズ</strong><span class="note">本館 1F，彩妝與香氛專櫃</span></figcaption></figure>
+          <figure data-detail="b-shop-clane" class="rail-card shop-card" data-cat="女裝"><div class="photo-wrap"><img src="images/b-shop-clane.jpg" alt="CLANE 表參道ヒルズ店面" loading="lazy" /><span class="badge">女裝</span></div><figcaption><strong>CLANE 表參道ヒルズ</strong><span class="note">本館 B1F，松本惠奈主理的人氣日系女裝</span></figcaption></figure>
+          <figure data-detail="b-shop-fray" class="rail-card shop-card" data-cat="女裝"><div class="photo-wrap"><img src="images/b-shop-fray.jpg" alt="FRAY I.D 表參道ヒルズ店內" loading="lazy" /><span class="badge">女裝</span></div><figcaption><strong>FRAY I.D 表參道ヒルズ</strong><span class="note">本館 B1F，都會感的優雅女裝</span></figcaption></figure>
+          <figure data-detail="b-shop-celford" class="rail-card shop-card" data-cat="女裝"><div class="photo-wrap"><img src="images/b-shop-celford.jpg" alt="CELFORD 表參道ヒルズ店內" loading="lazy" /><span class="badge">女裝</span></div><figcaption><strong>CELFORD 表參道ヒルズ</strong><span class="note">本館 B1F，精緻洋裝與輕正式穿搭</span></figcaption></figure>
+          <figure data-detail="b-shop-miesrohe" class="rail-card shop-card" data-cat="女裝"><div class="photo-wrap"><img src="images/b-shop-miesrohe.jpg" alt="MIESROHE 表參道ヒルズ店內" loading="lazy" /><span class="badge">女裝</span></div><figcaption><strong>MIESROHE 表參道ヒルズ</strong><span class="note">本館 B1F，大人感的簡約女裝</span></figcaption></figure>
+          <figure data-detail="b-shop-emmi" class="rail-card shop-card" data-cat="女裝"><div class="photo-wrap"><img src="images/b-shop-emmi.jpg" alt="emmi 表參道ヒルズ店內" loading="lazy" /><span class="badge">女裝</span></div><figcaption><strong>emmi 表參道ヒルズ</strong><span class="note">本館 B2F，簡約休閒的大人系女裝</span></figcaption></figure>
+          <figure data-detail="b-shop-edition" class="rail-card shop-card" data-cat="女裝"><div class="photo-wrap"><img src="images/b-shop-edition.jpg" alt="EDITION 表參道ヒルズ店內" loading="lazy" /><span class="badge">女裝</span></div><figcaption><strong>EDITION 表參道ヒルズ</strong><span class="note">本館 2F，TOMORROWLAND 的質感女裝選物</span></figcaption></figure>
+          <figure data-detail="b-shop-cosme" class="rail-card shop-card" data-cat="香氛美妝"><div class="photo-wrap"><img src="images/b-shop-cosme.jpg" alt="Cosme Kitchen OMOTESANDO 店面" loading="lazy" /><span class="badge">香氛美妝</span></div><figcaption><strong>Cosme Kitchen 表參道</strong><span class="note">南青山 3 丁目，表參道站步行約 1 分鐘的有機美妝</span></figcaption></figure>
+          <figure data-detail="b-shop-shiro" class="rail-card shop-card" data-cat="香氛美妝"><div class="photo-wrap"><img src="images/b-shop-shiro.jpg" alt="SHIRO 表參道本店室內" loading="lazy" /><span class="badge">香氛美妝</span></div><figcaption><strong>SHIRO 表參道本店</strong><span class="note">神宮前 5 丁目，人氣香氛與保養的表參道本店</span></figcaption></figure>
+          <figure data-detail="b-shop-dior" class="rail-card shop-card" data-cat="香氛美妝"><div class="photo-wrap"><img src="images/b-shop-dior.jpg" alt="House of Dior Beauty 表參道ヒルズ" loading="lazy" /><span class="badge">香氛美妝</span></div><figcaption><strong>Dior Beauty 表參道ヒルズ</strong><span class="note">本館 1F，彩妝與香氛專櫃</span></figcaption></figure>
         </div>
         <div class="shop-tools"><button type="button" class="text-btn" data-expand>展開全部</button></div>
       </section>
@@ -1180,11 +1247,11 @@
           <div class="counter" data-counter>1 / 5</div>
         </div>
         <div class="rail atmo-rail" data-rail>
-          <figure class="rail-card"><img src="images/c-atmo-heatherwick.jpg" alt="麻布台之丘 Heatherwick 曲線建築與綠意" loading="lazy" /><figcaption><strong>Heatherwick 曲線建築</strong><span class="note">層疊綠意與弧形立面的東京新街區</span></figcaption></figure>
-          <figure class="rail-card"><img src="images/c-atmo-interior.jpg" alt="麻布台之丘室內挑高空間與手扶梯" loading="lazy" /><figcaption><strong>館內自然光廊道</strong><span class="note">明亮寬敞的室內動線，冬天逛起來很舒服</span></figcaption></figure>
-          <figure class="rail-card"><img src="images/c-atmo-tower.jpg" alt="麻布台之丘街景與建築" loading="lazy" /><figcaption><strong>中央廣場周邊街景</strong><span class="note">低層綠意建築與周邊街區的開闊視角</span></figcaption></figure>
-          <figure class="rail-card"><img src="images/c-atmo-gallery.jpg" alt="麻布台之丘 Gallery 舞台裏入口" loading="lazy" /><figcaption><strong>Gallery 舞台裏</strong><span class="note">木質格柵與白色展牆的藝文空間</span></figcaption></figure>
-          <figure class="rail-card"><img src="images/c-atmo-books.jpg" alt="麻布台之丘 大垣書店" loading="lazy" /><figcaption><strong>大垣書店</strong><span class="note">書店、咖啡與選物並陳的室內空間</span></figcaption></figure>
+          <figure data-detail="c-atmo-heatherwick" class="rail-card"><img src="images/c-atmo-heatherwick.jpg" alt="麻布台之丘 Heatherwick 曲線建築與綠意" loading="lazy" /><figcaption><strong>Heatherwick 曲線建築</strong><span class="note">層疊綠意與弧形立面的東京新街區</span></figcaption></figure>
+          <figure data-detail="c-atmo-interior" class="rail-card"><img src="images/c-atmo-interior.jpg" alt="麻布台之丘室內挑高空間與手扶梯" loading="lazy" /><figcaption><strong>館內自然光廊道</strong><span class="note">明亮寬敞的室內動線，冬天逛起來很舒服</span></figcaption></figure>
+          <figure data-detail="c-atmo-tower" class="rail-card"><img src="images/c-atmo-tower.jpg" alt="麻布台之丘街景與建築" loading="lazy" /><figcaption><strong>中央廣場周邊街景</strong><span class="note">低層綠意建築與周邊街區的開闊視角</span></figcaption></figure>
+          <figure data-detail="c-atmo-gallery" class="rail-card"><img src="images/c-atmo-gallery.jpg" alt="麻布台之丘 Gallery 舞台裏入口" loading="lazy" /><figcaption><strong>Gallery 舞台裏</strong><span class="note">木質格柵與白色展牆的藝文空間</span></figcaption></figure>
+          <figure data-detail="c-atmo-books" class="rail-card"><img src="images/c-atmo-books.jpg" alt="麻布台之丘 大垣書店" loading="lazy" /><figcaption><strong>大垣書店</strong><span class="note">書店、咖啡與選物並陳的室內空間</span></figcaption></figure>
         </div>
       </section>
 
@@ -1200,15 +1267,15 @@
         </div>
         <div class="chips" data-chips></div>
         <div class="rail shop-rail" data-shop-rail>
-          <figure class="rail-card shop-card" data-cat="女裝"><div class="photo-wrap"><img src="images/c-shop-ua.jpg" alt="UNITED ARROWS Women's Store 麻布台之丘" loading="lazy" /><span class="badge">女裝</span></div><figcaption><strong>UNITED ARROWS Women's Store</strong><span class="note">Tower Plaza 2F，專為女性打造的門市</span></figcaption></figure>
-          <figure class="rail-card shop-card" data-cat="女裝"><div class="photo-wrap"><img src="images/c-shop-parigot.jpg" alt="Le Grand Closet de Parigot 麻布台店內" loading="lazy" /><span class="badge">女裝</span></div><figcaption><strong>Le Grand Closet de Parigot</strong><span class="note">Tower Plaza 2F，CFCL、Mame Kurogouchi 等大人系選物</span></figcaption></figure>
-          <figure class="rail-card shop-card" data-cat="女裝"><div class="photo-wrap"><img src="images/c-shop-theory.jpg" alt="Theory 麻布台之丘店內" loading="lazy" /><span class="badge">女裝</span></div><figcaption><strong>Theory 麻布台之丘</strong><span class="note">Tower Plaza 2F，俐落好搭的都會女裝</span></figcaption></figure>
-          <figure class="rail-card shop-card" data-cat="女裝"><div class="photo-wrap"><img src="images/c-shop-lephil.jpg" alt="Le Phil 麻布台之丘形象照" loading="lazy" /><span class="badge">女裝</span></div><figcaption><strong>Le Phil 麻布台之丘</strong><span class="note">Tower Plaza 2F，柔和色調的女性時裝</span></figcaption></figure>
-          <figure class="rail-card shop-card" data-cat="選物伴手禮"><div class="photo-wrap"><img src="images/c-shop-hirotaka.jpg" alt="Maison Hirotaka 麻布台之丘珠寶" loading="lazy" /><span class="badge">飾品配件</span></div><figcaption><strong>Maison Hirotaka 麻布台之丘</strong><span class="note">Tower Plaza 2F，精緻珠寶與日常飾品</span></figcaption></figure>
-          <figure class="rail-card shop-card" data-cat="香氛美妝"><div class="photo-wrap"><img src="images/c-shop-buly.jpg" alt="Officine Universelle Buly 麻布台之丘" loading="lazy" /><span class="badge">香氛美妝</span></div><figcaption><strong>Officine Universelle Buly</strong><span class="note">Garden Plaza C 1F，復古包裝的香氛與保養</span></figcaption></figure>
-          <figure class="rail-card shop-card" data-cat="選物伴手禮"><div class="photo-wrap"><img src="images/c-shop-echire.jpg" alt="ÉCHIRÉ 麻布台之丘奶油甜點" loading="lazy" /><span class="badge">伴手禮</span></div><figcaption><strong>ÉCHIRÉ 艾許奶油</strong><span class="note">奶油甜點與可頌，適合帶回去的法式伴手禮</span></figcaption></figure>
-          <figure class="rail-card shop-card" data-cat="選物伴手禮"><div class="photo-wrap"><img src="images/c-shop-suzukake.jpg" alt="鈴懸 麻布台之丘和菓子" loading="lazy" /><span class="badge">伴手禮</span></div><figcaption><strong>鈴懸</strong><span class="note">博多百年和菓子，精緻好送的和風甜點</span></figcaption></figure>
-          <figure class="rail-card shop-card" data-cat="選物伴手禮"><div class="photo-wrap"><img src="images/c-shop-arabica.jpg" alt="% Arabica 麻布台之丘店內" loading="lazy" /><span class="badge">伴手禮</span></div><figcaption><strong>% Arabica 麻布台</strong><span class="note">白色圓弧吧台，咖啡豆也能當小伴手禮</span></figcaption></figure>
+          <figure data-detail="c-shop-ua" class="rail-card shop-card" data-cat="女裝"><div class="photo-wrap"><img src="images/c-shop-ua.jpg" alt="UNITED ARROWS Women's Store 麻布台之丘" loading="lazy" /><span class="badge">女裝</span></div><figcaption><strong>UNITED ARROWS Women's Store</strong><span class="note">Tower Plaza 2F，專為女性打造的門市</span></figcaption></figure>
+          <figure data-detail="c-shop-parigot" class="rail-card shop-card" data-cat="女裝"><div class="photo-wrap"><img src="images/c-shop-parigot.jpg" alt="Le Grand Closet de Parigot 麻布台店內" loading="lazy" /><span class="badge">女裝</span></div><figcaption><strong>Le Grand Closet de Parigot</strong><span class="note">Tower Plaza 2F，CFCL、Mame Kurogouchi 等大人系選物</span></figcaption></figure>
+          <figure data-detail="c-shop-theory" class="rail-card shop-card" data-cat="女裝"><div class="photo-wrap"><img src="images/c-shop-theory.jpg" alt="Theory 麻布台之丘店內" loading="lazy" /><span class="badge">女裝</span></div><figcaption><strong>Theory 麻布台之丘</strong><span class="note">Tower Plaza 2F，俐落好搭的都會女裝</span></figcaption></figure>
+          <figure data-detail="c-shop-lephil" class="rail-card shop-card" data-cat="女裝"><div class="photo-wrap"><img src="images/c-shop-lephil.jpg" alt="Le Phil 麻布台之丘形象照" loading="lazy" /><span class="badge">女裝</span></div><figcaption><strong>Le Phil 麻布台之丘</strong><span class="note">Tower Plaza 2F，柔和色調的女性時裝</span></figcaption></figure>
+          <figure data-detail="c-shop-hirotaka" class="rail-card shop-card" data-cat="選物伴手禮"><div class="photo-wrap"><img src="images/c-shop-hirotaka.jpg" alt="Maison Hirotaka 麻布台之丘珠寶" loading="lazy" /><span class="badge">飾品配件</span></div><figcaption><strong>Maison Hirotaka 麻布台之丘</strong><span class="note">Tower Plaza 2F，精緻珠寶與日常飾品</span></figcaption></figure>
+          <figure data-detail="c-shop-buly" class="rail-card shop-card" data-cat="香氛美妝"><div class="photo-wrap"><img src="images/c-shop-buly.jpg" alt="Officine Universelle Buly 麻布台之丘" loading="lazy" /><span class="badge">香氛美妝</span></div><figcaption><strong>Officine Universelle Buly</strong><span class="note">Garden Plaza C 1F，復古包裝的香氛與保養</span></figcaption></figure>
+          <figure data-detail="c-shop-echire" class="rail-card shop-card" data-cat="選物伴手禮"><div class="photo-wrap"><img src="images/c-shop-echire.jpg" alt="ÉCHIRÉ 麻布台之丘奶油甜點" loading="lazy" /><span class="badge">伴手禮</span></div><figcaption><strong>ÉCHIRÉ 艾許奶油</strong><span class="note">奶油甜點與可頌，適合帶回去的法式伴手禮</span></figcaption></figure>
+          <figure data-detail="c-shop-suzukake" class="rail-card shop-card" data-cat="選物伴手禮"><div class="photo-wrap"><img src="images/c-shop-suzukake.jpg" alt="鈴懸 麻布台之丘和菓子" loading="lazy" /><span class="badge">伴手禮</span></div><figcaption><strong>鈴懸</strong><span class="note">博多百年和菓子，精緻好送的和風甜點</span></figcaption></figure>
+          <figure data-detail="c-shop-arabica" class="rail-card shop-card" data-cat="選物伴手禮"><div class="photo-wrap"><img src="images/c-shop-arabica.jpg" alt="% Arabica 麻布台之丘店內" loading="lazy" /><span class="badge">伴手禮</span></div><figcaption><strong>% Arabica 麻布台</strong><span class="note">白色圓弧吧台，咖啡豆也能當小伴手禮</span></figcaption></figure>
         </div>
         <div class="shop-tools"><button type="button" class="text-btn" data-expand>展開全部</button></div>
       </section>
@@ -1350,6 +1417,14 @@
 
   <div class="toast" id="toast" role="status">已複製 ✓</div>
 
+  
+  <div id="detailPage" hidden aria-hidden="true">
+    <header class="detail-top">
+      <button type="button" class="detail-back" id="detailBack">← 返回方案 A</button>
+      <div class="detail-count" id="detailCount">1 / 14</div>
+    </header>
+    <article class="detail-wrap" id="detailBody"></article>
+  </div>
   <div class="lightbox" id="lightbox" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-label="照片放大檢視">
     <button type="button" class="lb-close" aria-label="關閉">×</button>
     <button type="button" class="lb-prev" aria-label="上一張">‹</button>
@@ -1598,13 +1673,143 @@
         touchX = null;
       }, { passive: true });
 
-      const initialHash = window.location.hash.replace("#", "");
-      if (labels[initialHash]) activatePlan(initialHash, false);
-      else syncChoice();
-      window.addEventListener("hashchange", () => {
-        const h = window.location.hash.replace("#", "");
+      const DETAIL = {"details": {"a-atmo-keyaki": {"name": "六本木之丘・櫸坂通", "cat": "氛圍街景", "plan": "a", "place": "六本木之丘 櫸坂通（けやき坂通り）", "hours": "戶外街道，全日可散步；沿街店家多為 11:00–20:00", "price": "街道散步免費", "story": "櫸坂通是六本木之丘西側的林蔭坡道。冬天櫸木落葉後，枝幹與東京鐵塔會落在同一條視線上，街道兩側是玻璃店面與咖啡座。白天光線乾淨，傍晚燈亮之後，街景會從都會散步轉成比較安靜的夜色。", "why": "這條路的節奏適合 Serena 慢慢走、停下來拍照。鐵塔、行道樹和店面距離很近，不必另外安排交通，就能把六本木的都會感收進一段短散步。", "highlights": ["櫸木林蔭與東京鐵塔同框", "坡道兩側的玻璃店面與咖啡座", "傍晚點燈後的街道氣氛", "可順路接上 West Walk 的女裝樓層"], "tips": "冬天風大，外套建議帶著。拍照點多在坡道中段，人潮集中時往兩側店面前退一步比較好取景。", "url": "https://www.roppongihills.com/", "images": ["images/a-atmo-keyaki.jpg", "images/a-atmo-keyaki-2.jpg", "images/a-atmo-keyaki-3.jpg", "images/a-atmo-keyaki-4.jpg"], "kind": "atmo"}, "a-atmo-mori": {"name": "森美術館《森万里子：燦燦》", "cat": "藝術展覽", "plan": "a", "place": "六本木之丘森大樓 53F 森美術館", "hours": "以當期展覽公告為準，通常 10:00 起，部分日子延長至晚間", "price": "門票依當期展覽，現場或官網確認", "story": "森美術館在森大樓高樓層，展場挑高、牆面留白多。《森万里子：燦燦》以大型繪畫與裝置呈現柔和色彩，作品尺度大，人站在前面會覺得空間很開闊。", "why": "展覽適合不想趕行程的下午。Serena 可以在大畫前面停久一點，看色彩和構圖，而不是只拍一張就離開。", "highlights": ["高樓層展場，視野開闊", "大型繪畫，色彩柔和", "裝置作品與留白牆面", "看展後可接蔦屋書店休息"], "tips": "熱門時段可能要排隊。大型作品前請留意現場拍攝規定，有些展間會限制閃光燈。", "url": "https://www.mori.art.museum/", "images": ["images/a-atmo-mori.jpg", "images/a-atmo-mori-2.jpg", "images/a-atmo-mori-3.jpg", "images/a-atmo-mori-4.jpg", "images/a-atmo-mori-5.jpg"], "kind": "atmo"}, "a-atmo-mori3": {"name": "《燦燦》光影空間", "cat": "藝術展覽", "plan": "a", "place": "六本木之丘森大樓 53F 森美術館", "hours": "與森美術館當期展覽相同", "price": "含在當期展覽門票內", "story": "同一檔展覽裡，另有以光影投影為主的展間。粉色海面與落日鋪在牆面和地面，光線會慢慢變化，適合站著或坐下來看一段時間。", "why": "這區比繪畫展間更安靜，氣氛偏柔和。Serena 若喜歡沉浸式光影，這裡會是整段看展裡最想多留的地方。", "highlights": ["粉色海面與落日投影", "光線緩慢變化的展間", "適合慢慢看的沉浸空間", "與大型繪畫展間相連，可一次看完"], "tips": "投影展間通常較暗，進出時讓眼睛適應一下。若要拍照，先確認現場是否允許。", "url": "https://www.mori.art.museum/", "images": ["images/a-atmo-mori3.jpg", "images/a-atmo-mori3-2.jpg", "images/a-atmo-mori3-3.jpg", "images/a-atmo-mori3-4.jpg"], "kind": "atmo"}, "a-atmo-tsutaya": {"name": "六本木蔦屋書店", "cat": "書店咖啡", "plan": "a", "place": "六本木之丘 六本木蔦屋書店", "hours": "書店多營業至深夜，咖啡座時間以現場為準", "price": "入場免費；咖啡與輕食另計", "story": "六本木蔦屋書店把書架、雜誌和咖啡座放在同一個空間。木質桌椅、暖色燈光，晚上仍能坐下來翻書。它不是只賣書的店，比較像可以停留的室內客廳。", "why": "逛完展覽或女裝之後，這裡適合 Serena 坐下來休息。書架旁的座位讓停留變得自然，不必特地找咖啡廳。", "highlights": ["書架旁的咖啡座", "藝術、設計與生活類書籍", "晚上仍開放的室內停留點", "可外帶咖啡再繼續散步"], "tips": "座位在熱門時段可能滿席。想安靜看書，選靠書架內側的位置。", "url": "https://store.tsite.jp/roppongi/", "images": ["images/a-atmo-tsutaya-cafe.jpg", "images/a-atmo-tsutaya-2.jpg", "images/a-atmo-tsutaya-3.jpg", "images/a-atmo-tsutaya-4.jpg", "images/a-atmo-tsutaya-5.jpg"], "kind": "atmo"}, "a-atmo-midtown": {"name": "東京中城", "cat": "氛圍街區", "plan": "a", "place": "東京中城（六本木）", "hours": "戶外中庭全日可走；店家多為 11:00–20:00", "price": "街區散步免費", "story": "東京中城以玻璃帷幕、草坪中庭和較寬的步道組成。和六本木之丘相比，這裡的尺度比較開闊，綠樹把高樓隔開，走路時不會一直被店招包圍。", "why": "若 Serena 想把逛街延伸到另一個質感街區，中城的中庭適合放慢腳步。Aesop、uka 與中川政七商店也在這一帶。", "highlights": ["玻璃帷幕與綠樹中庭", "較寬的步道，適合散步", "香氛與生活選物集中", "從六本木之丘步行可達"], "tips": "中庭冬天較空曠，風會比室內冷。室內商店之間可用連通道移動。", "url": "https://www.tokyo-midtown.com/", "images": ["images/a-atmo-midtown.jpg", "images/a-atmo-midtown-2.jpg", "images/a-atmo-midtown-3.jpg", "images/a-atmo-midtown-4.jpg"], "kind": "atmo"}, "b-atmo-avenue": {"name": "表參道林蔭大道", "cat": "氛圍街景", "plan": "b", "place": "表參道（神宮前）", "hours": "戶外街道，全日可散步", "price": "街道散步免費", "story": "表參道以櫸木行道樹和沿街玻璃店面聞名。樹冠在冬天變疏，街道仍保有整齊的林蔭節奏。精品店、咖啡和建築立面排在同一條路上，走路本身就是行程。", "why": "這條大道的氣氛明亮、時尚，但不需要一直進店。Serena 可以邊走邊看櫥窗，把喜歡的店記下來再回頭。", "highlights": ["櫸木林蔭與玻璃店面", "沿街精品櫥窗", "從表參道站走到表參道之丘的主軸", "冬天枝幹與建築線條清楚"], "tips": "週末人潮多，拍照選靠樹的一側比較不擋路。雨天可改走表參道之丘室內。", "url": "https://www.gotokyo.org/jp/spot/36/index.html", "images": ["images/b-atmo-avenue.jpg", "images/b-atmo-avenue-2.jpg", "images/b-atmo-avenue-3.jpg", "images/b-atmo-avenue-4.jpg"], "kind": "atmo"}, "b-atmo-spiral": {"name": "表參道之丘・螺旋中庭", "cat": "建築空間", "plan": "b", "place": "表參道之丘", "hours": "館內通道配合店家營業，多為 11:00–20:00", "price": "館內參觀免費", "story": "表參道之丘由安藤忠雄設計，以螺旋坡道串起樓層。中庭引入天光，混凝土、玻璃和植栽讓商場比較像一座可以走進去的建築作品。", "why": "坡道讓移動變成看建築的過程。Serena 可以沿坡道慢慢上下，順便看兩側店面，不必把逛街和看空間拆成兩件事。", "highlights": ["安藤忠雄的螺旋坡道", "挑高中庭與天光", "坡道兩側的女裝與美妝店", "雨天也能舒服停留"], "tips": "坡道有高低差，穿好走的鞋比較輕鬆。想拍中庭，從較高樓層往下看線條最清楚。", "url": "https://www.omotesandohills.com/", "images": ["images/b-atmo-spiral.jpg", "images/b-atmo-spiral-2.jpg", "images/b-atmo-spiral-3.jpg", "images/b-atmo-spiral-4.jpg"], "kind": "atmo"}, "b-atmo-watari": {"name": "Watari-um 美術館", "cat": "藝術展覽", "plan": "b", "place": "神宮前 3 丁目 Watari-um 美術館", "hours": "通常 11:00–19:00，休館日以官網為準", "price": "門票依當期展覽", "story": "Watari-um 的外牆是紫白橫條，由瑞士建築師馬利歐・博塔設計。建築本身就是辨識度很高的街景。館內以當代藝術與建築展為主，規模不大，適合安排一段不長的看展時間。", "why": "外觀和內部都偏安靜、有設計感。Serena 若想在逛街之間加入一個小型美術館，這裡的距離和停留時間都剛好。", "highlights": ["紫白條紋的博塔建築外觀", "當代藝術與建築展", "規模精巧，停留時間好掌握", "位於表參道與南青山之間"], "tips": "出發前確認當期展名與休館日。小型館內動線短，看完可步行回表參道。", "url": "https://www.watarium.co.jp/", "images": ["images/b-atmo-watari.jpg", "images/b-atmo-watari-2.jpg", "images/b-atmo-watari-3.jpg"], "kind": "atmo"}, "b-atmo-aoyama": {"name": "南青山精品巷弄", "cat": "氛圍街景", "plan": "b", "place": "南青山 3–5 丁目巷弄", "hours": "戶外街道，全日可散步；店家多為 11:00–19:00 或 20:00", "price": "街道散步免費", "story": "離開表參道主幹道之後，南青山的巷弄變窄、變安靜。獨立店面、小型精品和住宅尺度的建築混在一起，步調比大道慢。", "why": "這裡適合 Serena 不想被人潮推著走的時候。巷弄裡的店比較小，可以一家一家看，也比較容易停下來。", "highlights": ["比表參道安靜的巷弄", "獨立精品與選物店", "住宅尺度的街景", "可步行接到岡本太郎紀念館"], "tips": "巷弄店家營業時間不一定和百貨相同，想進的店先看門口時間。", "url": "https://www.gotokyo.org/jp/destinations/western-tokyo/aoyama-omotesando-harajuku/index.html", "images": ["images/b-atmo-aoyama-street.jpg", "images/b-atmo-aoyama-2.jpg", "images/b-atmo-aoyama-3.jpg", "images/b-atmo-aoyama-4.jpg"], "kind": "atmo"}, "b-atmo-okamoto": {"name": "岡本太郎紀念館", "cat": "藝術空間", "plan": "b", "place": "南青山 6 丁目 岡本太郎紀念館", "hours": "通常 10:00–18:00，週二休館（以官網為準）", "price": "門票約數百日圓，以現場公告為準", "story": "岡本太郎紀念館保留他生前的工作室與住家。室內有雕塑、畫作和強烈的色彩，庭園與建築也維持藝術家的生活痕跡。空間不大，但作品個性很明確。", "why": "和百貨裡的精品相比，這裡是南青山的藝文停留點。Serena 可以看雕塑、坐一下庭園，讓逛街節奏換一個調子。", "highlights": ["工作室裡的雕塑與畫作", "保留生活痕跡的室內", "小型庭園", "南青山巷弄中的藝文點"], "tips": "週二常休館，出發前確認。館內空間較窄，參觀時放慢即可。", "url": "https://www.taro-okamoto.or.jp/", "images": ["images/b-atmo-okamoto.jpg", "images/b-atmo-okamoto-2.jpg", "images/b-atmo-okamoto-3.jpg", "images/b-atmo-okamoto-4.jpg"], "kind": "atmo"}, "c-atmo-heatherwick": {"name": "Heatherwick 曲線建築", "cat": "建築空間", "plan": "c", "place": "麻布台之丘 低層街區", "hours": "戶外街區全日可走", "price": "街區散步免費", "story": "麻布台之丘的低層建築由 Heatherwick Studio 設計，立面是層疊的弧線，綠意從露台長出來。曲線、植栽和石材讓新街區看起來不像一般玻璃商辦。", "why": "建築本身就值得繞一圈。Serena 可以從不同角度拍弧形立面，再走進室內廊道，戶外和室內的氣氛是連在一起的。", "highlights": ["層疊綠意與弧形立面", "低層街區的步行尺度", "從戶外走進室內的連續動線", "東京新開發區的代表建築"], "tips": "戶外露台冬天風大。想拍全貌，退到中央廣場一側比較完整。", "url": "https://www.azabudai-hills.com/", "images": ["images/c-atmo-heatherwick.jpg", "images/c-atmo-heatherwick-2.jpg", "images/c-atmo-heatherwick-3.jpg", "images/c-atmo-heatherwick-4.jpg"], "kind": "atmo"}, "c-atmo-interior": {"name": "館內自然光廊道", "cat": "建築空間", "plan": "c", "place": "麻布台之丘 室內廊道", "hours": "配合館內營業，商店多為 11:00–20:00", "price": "館內參觀免費", "story": "麻布台之丘的室內廊道挑高，天光從上方落下。地面寬、動線清楚，冬天在室內移動也不會覺得壓迫。廊道連接商店、書店和廣場。", "why": "室內明亮、好走，適合 Serena 慢慢逛，也適合全家在同一建築群裡分頭再會合。", "highlights": ["自然光落下的挑高廊道", "寬敞的室內動線", "連接女裝、書店與甜點店", "冬天室內逛街舒適"], "tips": "廊道分岔多，先記樓層和 Plaza 名稱比較不容易走錯。", "url": "https://www.azabudai-hills.com/", "images": ["images/c-atmo-interior.jpg", "images/c-atmo-interior-2.jpg", "images/c-atmo-interior-3.jpg", "images/c-atmo-interior-4.jpg"], "kind": "atmo"}, "c-atmo-tower": {"name": "中央廣場周邊街景", "cat": "氛圍街景", "plan": "c", "place": "麻布台之丘 中央廣場周邊", "hours": "戶外廣場全日可走", "price": "廣場散步免費", "story": "中央廣場周邊把低層綠意建築和後方高樓放在同一個視野裡。廣場開闊，可以看見街區輪廓，也能從這裡判斷各棟 Plaza 的位置。", "why": "這是理解麻布台之丘空間的好地方。Serena 可以先在廣場看一圈建築，再決定往商店或花園走。", "highlights": ["開闊的中央廣場", "低層綠意建築與高樓同框", "適合拍街區全景", "連接各棟室內入口"], "tips": "廣場風大時可退到室內邊緣拍照。傍晚光線較柔，建築輪廓比較好看。", "url": "https://www.azabudai-hills.com/", "images": ["images/c-atmo-tower.jpg", "images/c-atmo-tower-2.jpg", "images/c-atmo-tower-3.jpg", "images/c-atmo-tower-4.jpg"], "kind": "atmo"}, "c-atmo-gallery": {"name": "Gallery 舞台裏", "cat": "藝術空間", "plan": "c", "place": "麻布台之丘 Gallery", "hours": "展覽期間多為 10:00–18:00，以官網為準", "price": "特展門票依當期公告", "story": "麻布台之丘 Gallery 以木質格柵和白色展牆為主，空間乾淨。冬季有以繪本為主題的互動展，氣氛溫馨，適合輕鬆看展。", "why": "展場色調柔和，可以拍照，也能讓行程有一段室內藝文時間。若主題對 SINGYUE 偏幼齡，Serena 仍可把這裡當成建築與空間本身來逛。", "highlights": ["木質格柵與白色展牆", "冬季繪本互動展", "室內藝文停留", "與商店樓層在同一建築群"], "tips": "特展可能需預約或排隊。拍攝規定以現場為準。", "url": "https://www.azabudai-hills.com/azabudaihillsgallery/exhibition.html", "images": ["images/c-atmo-gallery.jpg", "images/c-atmo-gallery-2.jpg", "images/c-atmo-gallery-3.jpg"], "kind": "atmo"}, "c-atmo-books": {"name": "大垣書店", "cat": "書店", "plan": "c", "place": "麻布台之丘 大垣書店", "hours": "約 11:00–20:00，以現場為準", "price": "入場免費；書籍與咖啡另計", "story": "大垣書店把書架、咖啡和選物放在同一個明亮空間。走道寬，書區分類清楚，適合邊走邊翻，也適合坐下來休息。", "why": "書店的節奏比服飾店慢。Serena 可以挑一本喜歡的書或雜誌，當作這一天的小紀念。", "highlights": ["書店、咖啡與選物並陳", "明亮的室內書架", "適合休息的座位區", "可挑一本帶回去的書"], "tips": "咖啡座位有限。想安靜翻書，選離入口較遠的書架。", "url": "https://www.azabudai-hills.com/", "images": ["images/c-atmo-books.jpg", "images/c-atmo-books-2.jpg", "images/c-atmo-books-3.jpg", "images/c-atmo-books-4.jpg"], "kind": "atmo"}, "a-shop-plage": {"name": "Plage 六本木ヒルズ", "cat": "女裝", "plan": "a", "kind": "shop", "place": "六本木之丘 West Walk 3F", "hours": "11:00–20:00", "price": "參考價位：中高價位・女裝約 ¥18,000–¥45,000", "story": "Plage 的核心是「不費力的美」：柔和色調、放鬆剪裁，讓日常穿著仍然保有女性氣質。店裡從洋裝、針織到包款與鞋履都能一起搭配，適合 Serena 慢慢試穿、找一件回家後也常穿的衣服。", "why": "這間店放在 Serena 的獨處逛街時段。可以依現場喜歡的單品慢慢試，不必一次看完所有樓層。", "highlights": ["柔和色調的大人系日常服", "洋裝、針織與輕外套", "J&M DAVIDSON、PELLICO 等配件"], "tips": "營業時間與庫存以現場為準。試穿或試用前，先看店內標示。", "url": "https://www.roppongihills.com/shops_restaurants/shops/00315.html", "images": ["images/a-shop-plage.jpg", "images/a-shop-plage-2.jpg", "images/a-shop-plage-3.jpg", "images/a-shop-plage-4.jpg"]}, "a-shop-estnation": {"name": "ESTNATION 六本木", "cat": "女裝", "plan": "a", "kind": "shop", "place": "六本木之丘 Hillside 1–2F", "hours": "11:00–20:00", "price": "參考價位：中高價位・女裝約 ¥25,000–¥70,000", "story": "ESTNATION 是以東京為據點的大型大人系選物店，女裝以俐落剪裁和乾淨輪廓為主。樓層寬敞，衣服、鞋包與小物可以一次看完，適合想比較不同品牌質感的 Serena。", "why": "這間店放在 Serena 的獨處逛街時段。可以依現場喜歡的單品慢慢試，不必一次看完所有樓層。", "highlights": ["剪裁俐落的都會女裝", "鞋履、包款與服飾雜貨", "旗艦店規模，選擇完整"], "tips": "營業時間與庫存以現場為準。試穿或試用前，先看店內標示。", "url": "https://www.roppongihills.com/shops_restaurants/shops/0017.html", "images": ["images/a-shop-estnation.jpg", "images/a-shop-estnation-2.jpg", "images/a-shop-estnation-3.jpg", "images/a-shop-estnation-4.jpg", "images/a-shop-estnation-5.jpg"]}, "a-shop-beams": {"name": "BEAMS 六本木ヒルズ", "cat": "女裝", "plan": "a", "kind": "shop", "place": "六本木之丘 West Walk 2–3F", "hours": "11:00–20:00", "price": "參考價位：中高價位・女裝約 ¥15,000–¥50,000", "story": "這裡是 BEAMS 面積很大的旗艦店，2 樓偏休閒，3 樓偏洋裝與正式一點的女裝。風格比單一品牌店更豐富，Serena 可以在同一間店裡從輕鬆日常逛到比較有造型感的單品。", "why": "這間店放在 Serena 的獨處逛街時段。可以依現場喜歡的單品慢慢試，不必一次看完所有樓層。", "highlights": ["3F 女裝洋裝與正式單品", "2F 較輕鬆的日常穿搭", "旗艦店，女裝樓層選擇完整"], "tips": "營業時間與庫存以現場為準。試穿或試用前，先看店內標示。", "url": "https://www.roppongihills.com/shops_restaurants/shops/0305.html", "images": ["images/a-shop-beams.jpg", "images/a-shop-beams-2.jpg", "images/a-shop-beams-3.jpg"]}, "a-shop-ua": {"name": "UNITED ARROWS 六本木ヒルズ", "cat": "女裝", "plan": "a", "kind": "shop", "place": "六本木之丘 West Walk 2–3F", "hours": "11:00–20:00", "price": "參考價位：中高價位・女裝約 ¥20,000–¥60,000", "story": "UNITED ARROWS 以「上質」為關鍵字，把日系與歐系的經典感放在一起。女裝多半是好搭、耐看的大人系單品，適合 Serena 找外套、針織或能穿很多年的基本款。", "why": "這間店放在 Serena 的獨處逛街時段。可以依現場喜歡的單品慢慢試，不必一次看完所有樓層。", "highlights": ["大人系日系女裝選物", "經典外套與針織", "原創企劃與精選品牌並陳"], "tips": "營業時間與庫存以現場為準。試穿或試用前，先看店內標示。", "url": "https://www.roppongihills.com/shops_restaurants/shops/0246.html", "images": ["images/a-shop-ua.jpg", "images/a-shop-ua-2.jpg", "images/a-shop-ua-3.jpg"]}, "a-shop-adore": {"name": "ADORE 六本木ヒルズ", "cat": "女裝", "plan": "a", "kind": "shop", "place": "六本木之丘 West Walk 3F", "hours": "11:00–20:00", "price": "參考價位：高價位・女裝約 ¥40,000–¥120,000", "story": "ADORE 面向重視「更美、更像自己」的成熟女性，線條乾淨，布料與輪廓都很講究。店裡適合看剪裁漂亮的洋裝、外套與套裝，氣氛比休閒選物店更沉穩。", "why": "這間店放在 Serena 的獨處逛街時段。可以依現場喜歡的單品慢慢試，不必一次看完所有樓層。", "highlights": ["線條乾淨的成熟女裝", "洋裝、外套與套裝", "布料與輪廓都很講究"], "tips": "營業時間與庫存以現場為準。試穿或試用前，先看店內標示。", "url": "https://www.roppongihills.com/shops_restaurants/shops/0005.html", "images": ["images/a-shop-adore.jpg", "images/a-shop-adore-2.jpg", "images/a-shop-adore-3.jpg", "images/a-shop-adore-4.jpg"]}, "a-shop-ebure": {"name": "ebure 六本木ヒルズ", "cat": "女裝", "plan": "a", "kind": "shop", "place": "六本木之丘 West Walk 3F", "hours": "11:00–20:00", "price": "參考價位：高價位・女裝約 ¥35,000–¥100,000", "story": "ebure 想做的是讓人更享受生活、也更喜歡自己的衣服。設計會把素材本身的質地留出來，顏色柔和，穿起來輕鬆但不隨便。Serena 若喜歡安靜、有質感的成熟風格，這裡很適合慢慢看。", "why": "這間店放在 Serena 的獨處逛街時段。可以依現場喜歡的單品慢慢試，不必一次看完所有樓層。", "highlights": ["柔和色調的成熟女裝", "重視素材質地的剪裁", "舒適、安靜的試穿空間"], "tips": "營業時間與庫存以現場為準。試穿或試用前，先看店內標示。", "url": "https://www.roppongihills.com/shops_restaurants/shops/00316.html", "images": ["images/a-shop-ebure.jpg", "images/a-shop-ebure-2.jpg", "images/a-shop-ebure-3.jpg", "images/a-shop-ebure-4.jpg"]}, "a-shop-aesop": {"name": "Aesop 東京中城", "cat": "香氛美妝", "plan": "a", "kind": "shop", "place": "東京中城 Galleria 2F", "hours": "11:00–20:00", "price": "參考價位：香氛保養約 ¥4,000–¥15,000", "story": "Aesop 東京中城由 Torafu Architects 設計，空間像整齊的實驗室，不鏽鋼層架一路排到高處。木質、草本調的香氛與保養適合慢慢試聞，從六本木之丘步行約 10 分鐘可到。", "why": "這間店放在 Serena 的獨處逛街時段。可以依現場喜歡的單品慢慢試，不必一次看完所有樓層。", "highlights": ["木質與草本調香氛", "洗手乳、護手霜與身體保養", "可現場試香、試用"], "tips": "營業時間與庫存以現場為準。試穿或試用前，先看店內標示。", "url": "https://www.aesop.com/stores/jp/tokyo/2399.html", "images": ["images/a-shop-aesop.jpg", "images/a-shop-aesop-2.jpg", "images/a-shop-aesop-3.jpg", "images/a-shop-aesop-4.jpg"]}, "a-shop-uka": {"name": "uka 東京中城", "cat": "香氛美妝", "plan": "a", "kind": "shop", "place": "東京中城 Galleria 2F", "hours": "9:00–21:00", "price": "參考價位：香氛保養約 ¥3,000–¥12,000", "story": "uka 從美髮沙龍出發，店裡是明亮的白色空間，同時賣美甲、護髮、身體保養與香水。產品走自然、再生原料的路線，適合 Serena 挑小巧、好帶回飯店的保養品。", "why": "這間店放在 Serena 的獨處逛街時段。可以依現場喜歡的單品慢慢試，不必一次看完所有樓層。", "highlights": ["指甲油與手部保養", "護髮與身體保養", "香水與日常香氛小物"], "tips": "營業時間與庫存以現場為準。試穿或試用前，先看店內標示。", "url": "https://www.tokyo-midtown.com/jp/shops/SOP0000115/", "images": ["images/a-shop-uka.jpg", "images/a-shop-uka-2.jpg", "images/a-shop-uka-3.jpg"]}, "a-shop-nakagawa": {"name": "中川政七商店 東京中城", "cat": "選物伴手禮", "plan": "a", "kind": "shop", "place": "東京中城 Galleria B1", "hours": "11:00–20:00", "price": "參考價位：伴手禮約 ¥1,500–¥6,000", "story": "中川政七商店是創業三百多年的奈良老舖，東京中城這間以「商店街」形式集合各地工藝。布巾、餐具、文具與染織小物都很有日本生活感，適合 Serena 挑一份不甜、也好送的質感禮物。", "why": "這間店放在 Serena 的獨處逛街時段。可以依現場喜歡的單品慢慢試，不必一次看完所有樓層。", "highlights": ["奈良蚊帳生地與布巾", "工藝餐具與生活道具", "小巧好送的和風選物"], "tips": "營業時間與庫存以現場為準。試穿或試用前，先看店內標示。", "url": "https://www.tokyo-midtown.com/jp/shops/SOP0000322/", "images": ["images/a-shop-nakagawa.jpg", "images/a-shop-nakagawa-2.jpg", "images/a-shop-nakagawa-3.jpg"]}, "b-shop-clane": {"name": "CLANE 表參道ヒルズ", "cat": "女裝", "plan": "b", "kind": "shop", "place": "表參道之丘 本館 B1F", "hours": "11:00–20:00", "price": "參考價位：中高價位・女裝約 ¥18,000–¥50,000", "story": "CLANE 由松本惠奈主理，概念是「ORIGINAL STANDARD」：在基本款上加入現代的布料、花紋與輪廓。衣服看起來日常，細節卻有記憶點，適合 Serena 找能穿很久的特別單品。", "why": "這間店放在 Serena 的獨處逛街時段。可以依現場喜歡的單品慢慢試，不必一次看完所有樓層。", "highlights": ["基本款加上現代輪廓", "外套、洋裝與針織", "適合長時間穿著的單品"], "tips": "營業時間與庫存以現場為準。試穿或試用前，先看店內標示。", "url": "https://www.omotesandohills.com/shops_restaurants/shops/002691.html", "images": ["images/b-shop-clane.jpg", "images/b-shop-clane-2.jpg", "images/b-shop-clane-3.jpg"]}, "b-shop-fray": {"name": "FRAY I.D 表參道ヒルズ", "cat": "女裝", "plan": "b", "kind": "shop", "place": "表參道之丘 本館 B1F", "hours": "11:00–20:00", "price": "參考價位：中價位・女裝約 ¥12,000–¥35,000", "story": "FRAY I.D 把優雅和一點模式感放在一起，目標是讓穿衣服重新變得開心。洋裝、上衣與套裝偏都會、有精神，適合 Serena 找約會或出門聚餐也能穿的漂亮衣服。", "why": "這間店放在 Serena 的獨處逛街時段。可以依現場喜歡的單品慢慢試，不必一次看完所有樓層。", "highlights": ["都會感的優雅洋裝", "上衣與成套穿搭", "優雅裡帶一點模式細節"], "tips": "營業時間與庫存以現場為準。試穿或試用前，先看店內標示。", "url": "https://www.omotesandohills.com/shops_restaurants/shops/002695.html", "images": ["images/b-shop-fray.jpg", "images/b-shop-fray-2.jpg", "images/b-shop-fray-3.jpg"]}, "b-shop-celford": {"name": "CELFORD 表參道ヒルズ", "cat": "女裝", "plan": "b", "kind": "shop", "place": "表參道之丘 本館 B1F", "hours": "11:00–20:00", "price": "參考價位：中高價位・女裝約 ¥18,000–¥45,000", "story": "CELFORD 的概念是「THE FIRST LADY」，在端莊優雅裡留一點玩心。主力是洋裝，也有外套、針織、包款與飾品，適合 Serena 看精緻、偏輕正式的穿搭。", "why": "這間店放在 Serena 的獨處逛街時段。可以依現場喜歡的單品慢慢試，不必一次看完所有樓層。", "highlights": ["精緻洋裝與輕正式穿搭", "外套、針織與套裝", "包款、鞋履與飾品"], "tips": "營業時間與庫存以現場為準。試穿或試用前，先看店內標示。", "url": "https://www.omotesandohills.com/shops_restaurants/shops/004345.html", "images": ["images/b-shop-celford.jpg", "images/b-shop-celford-2.jpg", "images/b-shop-celford-3.jpg"]}, "b-shop-miesrohe": {"name": "MIESROHE 表參道ヒルズ", "cat": "女裝", "plan": "b", "kind": "shop", "place": "表參道之丘 本館 B1F", "hours": "11:00–20:00", "price": "參考價位：中高價位・女裝約 ¥20,000–¥55,000", "story": "MIESROHE 強調少即是多，以及細節裡的完成度。衣服不靠過度裝飾，而是用比例、布料和收邊做出大人感。適合喜歡簡約、不想穿得太甜的 Serena。", "why": "這間店放在 Serena 的獨處逛街時段。可以依現場喜歡的單品慢慢試，不必一次看完所有樓層。", "highlights": ["簡約的大人感女裝", "重視比例與收邊細節", "不張揚的模式感"], "tips": "營業時間與庫存以現場為準。試穿或試用前，先看店內標示。", "url": "https://www.omotesandohills.com/shops_restaurants/shops/009950.html", "images": ["images/b-shop-miesrohe.jpg", "images/b-shop-miesrohe-2.jpg", "images/b-shop-miesrohe-3.jpg"]}, "b-shop-emmi": {"name": "emmi 表參道ヒルズ", "cat": "女裝", "plan": "b", "kind": "shop", "place": "表參道之丘 本館 B2F", "hours": "11:00–20:00", "price": "參考價位：中價位・女裝約 ¥10,000–¥30,000", "story": "emmi 以清爽的模式感為主，一邊是簡約的大人日常服，一邊是比較放鬆的機能與運動風單品。若 Serena 想找好走、好活動、又不會太休閒的衣服，這裡比洋裝店更輕鬆。", "why": "這間店放在 Serena 的獨處逛街時段。可以依現場喜歡的單品慢慢試，不必一次看完所有樓層。", "highlights": ["簡約休閒的大人系日常服", "輕機能與放鬆剪裁", "可搭配的休閒鞋款"], "tips": "營業時間與庫存以現場為準。試穿或試用前，先看店內標示。", "url": "https://www.omotesandohills.com/shops_restaurants/shops/009376.html", "images": ["images/b-shop-emmi.jpg", "images/b-shop-emmi-2.jpg", "images/b-shop-emmi-3.jpg", "images/b-shop-emmi-4.jpg"]}, "b-shop-edition": {"name": "EDITION 表參道ヒルズ", "cat": "女裝", "plan": "b", "kind": "shop", "place": "表參道之丘 本館 2F", "hours": "11:00–20:00", "price": "參考價位：高價位・女裝約 ¥30,000–¥120,000", "story": "EDITION 是 TOMORROWLAND 的概念店，關鍵字是極簡、對比與知性，整體偏シャープ、現代。女裝區可見 HYKE、Mame Kurogouchi、Jil Sander 等品牌，適合 Serena 看設計感較強的選物。", "why": "這間店放在 Serena 的獨處逛街時段。可以依現場喜歡的單品慢慢試，不必一次看完所有樓層。", "highlights": ["HYKE、Mame Kurogouchi 等女裝", "極簡而現代的店內氛圍", "服裝之外也有生活選物"], "tips": "營業時間與庫存以現場為準。試穿或試用前，先看店內標示。", "url": "https://www.omotesandohills.com/shops_restaurants/shops/002679.html", "images": ["images/b-shop-edition.jpg", "images/b-shop-edition-2.jpg", "images/b-shop-edition-3.jpg"]}, "b-shop-cosme": {"name": "Cosme Kitchen 表參道", "cat": "香氛美妝", "plan": "b", "kind": "shop", "place": "南青山 3-18-19 東亞徽章大樓 1F", "hours": "11:00–20:00", "price": "參考價位：香氛保養約 ¥2,500–¥12,000", "story": "Cosme Kitchen 專營有機與天然取向的美妝保養，表參道站步行約 1 分鐘。架上從保養、彩妝到身體用品都有，適合 Serena 一次比較多個品牌，挑旅途中也好用的小瓶裝。", "why": "這間店放在 Serena 的獨處逛街時段。可以依現場喜歡的單品慢慢試，不必一次看完所有樓層。", "highlights": ["有機與天然取向保養", "彩妝與身體護理", "適合挑旅行用小容量"], "tips": "營業時間與庫存以現場為準。試穿或試用前，先看店內標示。", "url": "https://www.cosmekitchen-webstore.jp/Page/shoplist.aspx", "images": ["images/b-shop-cosme.jpg", "images/b-shop-cosme-2.jpg", "images/b-shop-cosme-3.jpg", "images/b-shop-cosme-4.jpg"]}, "b-shop-shiro": {"name": "SHIRO 表參道本店", "cat": "香氛美妝", "plan": "b", "kind": "shop", "place": "神宮前 5-2-7 B1", "hours": "12:00–20:00", "price": "參考價位：香氛保養約 ¥3,000–¥12,000", "story": "SHIRO 表參道本店以乾淨、留白的空間呈現香氛與保養。招牌香氣清淡好親近，護手霜、身體乳與香水都很適合當伴手禮。店內另有美容服務，一般購物時段為 12:00 開始。", "why": "這間店放在 Serena 的獨處逛街時段。可以依現場喜歡的單品慢慢試，不必一次看完所有樓層。", "highlights": ["人氣淡香香水", "護手霜與身體保養", "包裝簡潔，適合送禮"], "tips": "營業時間與庫存以現場為準。試穿或試用前，先看店內標示。", "url": "https://shiro-shiro.jp/ec/ext/shop/omotesando/index.html", "images": ["images/b-shop-shiro.jpg", "images/b-shop-shiro-2.jpg", "images/b-shop-shiro-3.jpg", "images/b-shop-shiro-4.jpg"]}, "b-shop-dior": {"name": "Dior Beauty 表參道ヒルズ", "cat": "香氛美妝", "plan": "b", "kind": "shop", "place": "表參道之丘 本館 1F", "hours": "11:00–20:00", "price": "參考價位：香氛美妝約 ¥5,000–¥25,000", "story": "House of Dior Beauty 把香水、彩妝、保養和部分時尚配件放在同一個空間，是 Dior 在日本的第一間這類複合店。適合 Serena 試香、看彩妝，也能順便看看飾品與太陽眼鏡。", "why": "這間店放在 Serena 的獨處逛街時段。可以依現場喜歡的單品慢慢試，不必一次看完所有樓層。", "highlights": ["香水與香氛系列", "彩妝與保養", "時尚珠寶與太陽眼鏡"], "tips": "營業時間與庫存以現場為準。試穿或試用前，先看店內標示。", "url": "https://www.omotesandohills.com/shops_restaurants/shops/007530.html", "images": ["images/b-shop-dior.jpg", "images/b-shop-dior-2.jpg", "images/b-shop-dior-3.jpg", "images/b-shop-dior-4.jpg"]}, "c-shop-ua": {"name": "UNITED ARROWS Women's Store", "cat": "女裝", "plan": "c", "kind": "shop", "place": "麻布台之丘 Tower Plaza 2F", "hours": "11:00–20:00", "price": "參考價位：中高價位・女裝約 ¥20,000–¥60,000", "story": "這間是專為女性規劃的 UNITED ARROWS 門市，比男女混合店更集中在女裝。風格仍是上質、耐看的大人系，洋裝、外套與配件可以在同一層慢慢比較。", "why": "這間店放在 Serena 的獨處逛街時段。可以依現場喜歡的單品慢慢試，不必一次看完所有樓層。", "highlights": ["專為女性打造的門市", "大人系洋裝與外套", "配件與原創企劃"], "tips": "營業時間與庫存以現場為準。試穿或試用前，先看店內標示。", "url": "https://www.azabudai-hills.com/shop_list/0027.html", "images": ["images/c-shop-ua.jpg", "images/c-shop-ua-2.jpg", "images/c-shop-ua-3.jpg"]}, "c-shop-parigot": {"name": "Le Grand Closet de Parigot", "cat": "女裝", "plan": "c", "kind": "shop", "place": "麻布台之丘 Tower Plaza 2F", "hours": "11:00–20:00", "price": "參考價位：高價位・女裝約 ¥30,000–¥120,000", "story": "Le Grand Closet de Parigot 從世界各地挑選設計師品牌，麻布台店的概念是不分年齡都能享受的衣櫥。空間偏精緻、有精品選物店的安靜感，適合 Serena 看 CFCL、Mame Kurogouchi 這類有設計語言的衣服。", "why": "這間店放在 Serena 的獨處逛街時段。可以依現場喜歡的單品慢慢試，不必一次看完所有樓層。", "highlights": ["CFCL、Mame Kurogouchi 等選物", "設計師品牌女裝", "精緻安靜的選物空間"], "tips": "營業時間與庫存以現場為準。試穿或試用前，先看店內標示。", "url": "https://www.azabudai-hills.com/shop_list/0019.html", "images": ["images/c-shop-parigot.jpg", "images/c-shop-parigot-2.jpg", "images/c-shop-parigot-3.jpg", "images/c-shop-parigot-4.jpg"]}, "c-shop-theory": {"name": "Theory 麻布台之丘", "cat": "女裝", "plan": "c", "kind": "shop", "place": "麻布台之丘 Tower Plaza 2F", "hours": "11:00–20:00", "price": "參考價位：中高價位・女裝約 ¥20,000–¥55,000", "story": "Theory 從紐約出發，概念是都會制服：合身、布料好、不容易退流行。褲裝、西裝外套與針織都很適合日常重複穿，Serena 若偏好俐落、好搭配的衣服，這裡很好試。", "why": "這間店放在 Serena 的獨處逛街時段。可以依現場喜歡的單品慢慢試，不必一次看完所有樓層。", "highlights": ["俐落好搭的都會女裝", "西裝外套與褲裝", "重視合身與布料"], "tips": "營業時間與庫存以現場為準。試穿或試用前，先看店內標示。", "url": "https://www.azabudai-hills.com/shop_list/0026.html", "images": ["images/c-shop-theory.jpg", "images/c-shop-theory-2.jpg", "images/c-shop-theory-3.jpg", "images/c-shop-theory-4.jpg"]}, "c-shop-lephil": {"name": "Le Phil 麻布台之丘", "cat": "女裝", "plan": "c", "kind": "shop", "place": "麻布台之丘 Tower Plaza 2F", "hours": "11:00–20:00", "price": "參考價位：中高價位・女裝約 ¥25,000–¥80,000", "story": "Le Phil 面向想穿得自然、柔軟、仍保有女性氣質的大人。原創服裝講究乾淨與舒適，也引進國內外設計師品牌；麻布台另有限定的喀什米爾等系列。顏色多半柔和，適合慢慢試穿。", "why": "這間店放在 Serena 的獨處逛街時段。可以依現場喜歡的單品慢慢試，不必一次看完所有樓層。", "highlights": ["柔和色調的女性時裝", "原創服裝與設計師品牌", "麻布台限定系列"], "tips": "營業時間與庫存以現場為準。試穿或試用前，先看店內標示。", "url": "https://www.azabudai-hills.com/shop_list/0036.html", "images": ["images/c-shop-lephil.jpg", "images/c-shop-lephil-2.jpg", "images/c-shop-lephil-3.jpg"]}, "c-shop-hirotaka": {"name": "Maison Hirotaka 麻布台之丘", "cat": "選物伴手禮", "plan": "c", "kind": "shop", "place": "麻布台之丘 Tower Plaza 2F", "hours": "11:00–20:00", "price": "參考價位：飾品約 ¥20,000 起，高珠寶另計", "story": "Maison Hirotaka 是 Hirotaka 的高級珠寶店，用寶石與自由的想像做出帶點奇幻感的作品。除了正式珠寶，也有比較日常、能常戴的精緻飾品，適合 Serena 看看耳環、戒指或項鍊。", "why": "這間店放在 Serena 的獨處逛街時段。可以依現場喜歡的單品慢慢試，不必一次看完所有樓層。", "highlights": ["日常也能戴的精緻飾品", "耳環、戒指與項鍊", "Hirotaka 的高級珠寶系列"], "tips": "營業時間與庫存以現場為準。試穿或試用前，先看店內標示。", "url": "https://www.azabudai-hills.com/shop_list/0086.html", "images": ["images/c-shop-hirotaka.jpg", "images/c-shop-hirotaka-2.jpg", "images/c-shop-hirotaka-3.jpg", "images/c-shop-hirotaka-4.jpg"]}, "c-shop-buly": {"name": "Officine Universelle Buly", "cat": "香氛美妝", "plan": "c", "kind": "shop", "place": "麻布台之丘 Garden Plaza C 1F", "hours": "11:00–20:00", "price": "參考價位：香氛保養約 ¥4,000–¥18,000", "story": "Buly 創業於 1803 年的巴黎，店裡有香水、基礎保養與美容道具，包裝帶著復古藥房的紙感與字體。適合 Serena 慢慢聞香，挑一瓶外觀就很有收藏感的香氛或護膚品。", "why": "這間店放在 Serena 的獨處逛街時段。可以依現場喜歡的單品慢慢試，不必一次看完所有樓層。", "highlights": ["復古包裝的香水", "身體與基礎保養", "美容道具與小物"], "tips": "營業時間與庫存以現場為準。試穿或試用前，先看店內標示。", "url": "https://www.azabudai-hills.com/shop_list/0094.html", "images": ["images/c-shop-buly.jpg", "images/c-shop-buly-2.jpg", "images/c-shop-buly-3.jpg", "images/c-shop-buly-4.jpg"]}, "c-shop-echire": {"name": "ÉCHIRÉ 艾許奶油", "cat": "選物伴手禮", "plan": "c", "kind": "shop", "place": "麻布台之丘 Garden Plaza B 1F", "hours": "11:00–19:00", "price": "參考價位：伴手禮約 ¥1,500–¥4,500", "story": "ÉCHIRÉ L'Atelier du Beurre 以法國 A.O.P. 發酵奶油為主角，現場能看到製作，也能買到這裡才有的奶油點心與甜點。奶油香氣很明確，適合 Serena 挑一份法式伴手禮。", "why": "這間店放在 Serena 的獨處逛街時段。可以依現場喜歡的單品慢慢試，不必一次看完所有樓層。", "highlights": ["奶油可頌與維也納點心", "ÉCHIRÉ 奶油甜點", "適合帶回飯店的禮盒"], "tips": "營業時間與庫存以現場為準。試穿或試用前，先看店內標示。", "url": "https://www.azabudai-hills.com/shop_list/0013.html", "images": ["images/c-shop-echire.jpg", "images/c-shop-echire-2.jpg", "images/c-shop-echire-3.jpg", "images/c-shop-echire-4.jpg"]}, "c-shop-suzukake": {"name": "鈴懸", "cat": "選物伴手禮", "plan": "c", "kind": "shop", "place": "麻布台之丘 Garden Plaza C B1F", "hours": "11:00–20:00", "price": "參考價位：伴手禮約 ¥1,500–¥4,500", "story": "鈴懸是博多創業百年的和菓子店，用當季食材做出能感覺四季的甜點。包裝細緻，口味比西式甜點清雅，適合 Serena 挑一份好送、也好分食的和風伴手禮。", "why": "這間店放在 Serena 的獨處逛街時段。可以依現場喜歡的單品慢慢試，不必一次看完所有樓層。", "highlights": ["季節和菓子", "精緻小盒伴手禮", "博多百年老舖的和風甜點"], "tips": "營業時間與庫存以現場為準。試穿或試用前，先看店內標示。", "url": "https://www.azabudai-hills.com/shop_list/0044.html", "images": ["images/c-shop-suzukake.jpg", "images/c-shop-suzukake-2.jpg", "images/c-shop-suzukake-3.jpg", "images/c-shop-suzukake-4.jpg"]}, "c-shop-arabica": {"name": "% Arabica 麻布台", "cat": "選物伴手禮", "plan": "c", "kind": "shop", "place": "Garden Plaza B B1F／Tower Plaza 4F", "hours": "B1F 8:00–20:00・4F 11:00–20:00", "price": "參考價位：咖啡豆與小物約 ¥1,500–¥4,500", "story": "% Arabica 以白色圓弧吧台和簡潔字體聞名，是京都起家的精品咖啡品牌。除了坐下來喝一杯，咖啡豆與簡單包裝也很適合當小伴手禮。館內有 B1F 與 4F 兩處，營業開始時間不同。", "why": "這間店放在 Serena 的獨處逛街時段。可以依現場喜歡的單品慢慢試，不必一次看完所有樓層。", "highlights": ["精品咖啡豆", "白色圓弧吧台與簡潔空間", "適合當小伴手禮的咖啡"], "tips": "營業時間與庫存以現場為準。試穿或試用前，先看店內標示。", "url": "https://www.azabudai-hills.com/shop_list/0078.html", "images": ["images/c-shop-arabica.jpg", "images/c-shop-arabica-2.jpg", "images/c-shop-arabica-3.jpg", "images/c-shop-arabica-4.jpg"]}}, "order": {"a": ["a-atmo-keyaki", "a-atmo-mori", "a-atmo-mori3", "a-atmo-tsutaya", "a-atmo-midtown", "a-shop-plage", "a-shop-estnation", "a-shop-beams", "a-shop-ua", "a-shop-adore", "a-shop-ebure", "a-shop-aesop", "a-shop-uka", "a-shop-nakagawa"], "b": ["b-atmo-avenue", "b-atmo-spiral", "b-atmo-watari", "b-atmo-aoyama", "b-atmo-okamoto", "b-shop-clane", "b-shop-fray", "b-shop-celford", "b-shop-miesrohe", "b-shop-emmi", "b-shop-edition", "b-shop-cosme", "b-shop-shiro", "b-shop-dior"], "c": ["c-atmo-heatherwick", "c-atmo-interior", "c-atmo-tower", "c-atmo-gallery", "c-atmo-books", "c-shop-ua", "c-shop-parigot", "c-shop-theory", "c-shop-lephil", "c-shop-hirotaka", "c-shop-buly", "c-shop-echire", "c-shop-suzukake", "c-shop-arabica"]}};
+      const detailPage = document.getElementById("detailPage");
+      const detailBody = document.getElementById("detailBody");
+      const detailBack = document.getElementById("detailBack");
+      const detailCount = document.getElementById("detailCount");
+      let savedScroll = 0;
+      let detailOpen = false;
+      const planName = {a:"方案 A", b:"方案 B", c:"方案 C"};
+      const planHash = {a:"plan-a", b:"plan-b", c:"plan-c"};
+
+      function esc(s) {
+        return String(s || "").replace(/[&<>"']/g, function (ch) {
+          return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[ch];
+        });
+      }
+      function planItems(plan) { return DETAIL.order[plan] || []; }
+
+      function renderDetail(id) {
+        const d = DETAIL.details[id];
+        if (!d) return;
+        const list = planItems(d.plan);
+        const idx = list.indexOf(id);
+        detailBack.textContent = "← 返回" + planName[d.plan];
+        detailCount.textContent = (idx + 1) + " / " + list.length;
+        const imgs = d.images;
+        const thumbs = imgs.map(function (src, i) {
+          return '<button type="button" data-thumb="' + i + '" class="' + (i===0 ? "is-active" : "") + '"><img src="' + src + '" alt="" loading="lazy" /></button>';
+        }).join("");
+        const swipe = imgs.map(function (src, i) {
+          return '<img src="' + src + '" alt="' + esc(d.name) + ' 照片 ' + (i+1) + '" loading="lazy" data-zoom="' + i + '" />';
+        }).join("");
+        const highs = d.highlights.map(function (h) { return "<li>" + esc(h) + "</li>"; }).join("");
+        const prev = idx > 0 ? list[idx-1] : "";
+        const next = idx < list.length - 1 ? list[idx+1] : "";
+        const prevName = prev ? DETAIL.details[prev].name : "";
+        const nextName = next ? DETAIL.details[next].name : "";
+        detailBody.innerHTML =
+          '<p class="detail-kicker">' + esc(planName[d.plan]) + " · " + esc(d.cat) + "</p>" +
+          "<h1>" + esc(d.name) + "</h1>" +
+          '<p class="detail-lead">' + esc(d.place) + "</p>" +
+          '<img class="detail-cover" src="' + imgs[0] + '" alt="' + esc(d.name) + '" data-zoom="0" />' +
+          '<div class="gallery-swipe" id="gallerySwipe">' + swipe + "</div>" +
+          '<div class="thumb-strip" id="thumbStrip">' + thumbs + "</div>" +
+          '<section class="detail-sec"><h2>氛圍與故事</h2><p>' + esc(d.story) + "</p></section>" +
+          '<section class="detail-sec"><h2>為什麼適合 Serena</h2><p>' + esc(d.why) + "</p></section>" +
+          '<section class="detail-sec"><h2>必看亮點</h2><ul>' + highs + "</ul></section>" +
+          '<section class="detail-sec"><h2>實用資訊</h2><div class="info-grid">' +
+            "<div><span>位置</span>" + esc(d.place) + "</div>" +
+            "<div><span>時間</span>" + esc(d.hours) + "</div>" +
+            "<div><span>費用</span>" + esc(d.price) + "</div>" +
+            "<div><span>小提醒</span>" + esc(d.tips) + "</div>" +
+          "</div></section>" +
+          '<a class="official-btn" href="' + esc(d.url) + '" target="_blank" rel="noopener noreferrer">前往官方頁面 ↗</a>' +
+          '<div class="detail-nav">' +
+            '<button type="button" data-go="' + prev + '" ' + (prev ? "" : "disabled") + "><small>上一項</small>" + (prev ? esc(prevName) : "—") + "</button>" +
+            '<button type="button" data-go="' + next + '" ' + (next ? "" : "disabled") + ' style="text-align:right"><small>下一項</small>' + (next ? esc(nextName) : "—") + "</button>" +
+          "</div>";
+        detailBody.querySelectorAll("[data-zoom]").forEach(function (img) {
+          img.addEventListener("click", function () {
+            lbItems = Array.from(detailBody.querySelectorAll(".gallery-swipe img"));
+            showLightbox(Number(img.dataset.zoom));
+          });
+        });
+        const swipeEl = document.getElementById("gallerySwipe");
+        document.getElementById("thumbStrip").querySelectorAll("[data-thumb]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const i = Number(btn.dataset.thumb);
+            const target = swipeEl.children[i];
+            if (target) swipeEl.scrollTo({ left: target.offsetLeft - swipeEl.offsetLeft, behavior: "smooth" });
+            document.getElementById("thumbStrip").querySelectorAll("button").forEach(function (b) {
+              b.classList.toggle("is-active", b === btn);
+            });
+          });
+        });
+        detailBody.querySelectorAll("[data-go]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const go = btn.dataset.go;
+            if (!go) return;
+            openDetail(go, true);
+          });
+        });
+        detailPage.scrollTo(0, 0);
+      }
+
+      function openDetail(id, push) {
+        const d = DETAIL.details[id];
+        if (!d) return;
+        if (!detailOpen) savedScroll = window.scrollY;
+        activatePlan(planHash[d.plan], false);
+        detailOpen = true;
+        detailPage.hidden = false;
+        detailPage.classList.add("is-open");
+        detailPage.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+        renderDetail(id);
+        const hash = "#detail/" + id;
+        if (push && location.hash !== hash) history.pushState({detail:id}, "", hash);
+      }
+      function closeDetail(restore) {
+        if (!detailOpen) return;
+        detailOpen = false;
+        detailPage.classList.remove("is-open");
+        detailPage.hidden = true;
+        detailPage.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+        if (restore) window.scrollTo(0, savedScroll);
+      }
+      function routeFromHash() {
+        const h = location.hash.replace("#", "");
+        if (h.indexOf("detail/") === 0) {
+          const id = h.slice(7);
+          if (DETAIL.details[id]) { openDetail(id, false); return; }
+        }
+        if (detailOpen) closeDetail(true);
         if (labels[h]) activatePlan(h, false);
+      }
+      detailBack.addEventListener("click", function () {
+        const h = location.hash.replace("#", "");
+        const id = h.indexOf("detail/") === 0 ? h.slice(7) : "";
+        const plan = id && DETAIL.details[id] ? DETAIL.details[id].plan : "a";
+        history.replaceState(null, "", "#" + planHash[plan]);
+        closeDetail(true);
       });
+      document.querySelectorAll("[data-detail]").forEach(function (card) {
+        card.addEventListener("click", function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          openDetail(card.dataset.detail, true);
+        }, true);
+      });
+      window.addEventListener("hashchange", routeFromHash);
+      window.addEventListener("popstate", routeFromHash);
+
+      const initialHash = window.location.hash.replace("#", "");
+      if (initialHash.indexOf("detail/") === 0) routeFromHash();
+      else if (labels[initialHash]) activatePlan(initialHash, false);
+      else syncChoice();
     })();
   </script>
 </body>
