@@ -1,828 +1,1611 @@
 <!DOCTYPE html>
-<html lang="zh-Hant-TW">
+<html lang="zh-Hant">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#FAF7F2">
-<meta name="description" content="給妳的 1/29 東京專屬日：一份沒有預設答案的小問卷。">
-<title>給妳的 1/29 東京專屬日</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;600;700&display=swap" rel="stylesheet">
-<style>
-:root{
-  --paper:#FAF7F2; --card:#FFFFFF; --ink:#2B2927; --ink2:#5F5A55; --ink3:#8A837C;
-  --terra:#B5674D; --terra-soft:#F6E9E3; --terra-deep:#8F4E38;
-  --sage:#5E7162; --sage-soft:#E9EEE9;
-  --line:#E7E0D6; --line2:#D8CFC2;
-  --serif:"Noto Serif TC","Songti TC","PingFang TC",serif;
-  --sans:"Noto Sans TC","PingFang TC","Hiragino Sans","Microsoft JhengHei",sans-serif;
-  --radius:18px;
-  --shadow:0 1px 2px rgba(43,41,39,.04), 0 8px 24px rgba(43,41,39,.05);
-}
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.75;-webkit-font-smoothing:antialiased}
-button,input,textarea{font:inherit;color:inherit}
-.progress{position:fixed;top:0;left:0;right:0;height:3px;background:transparent;z-index:50}
-.progress i{display:block;height:100%;width:0;background:var(--terra);transition:width .3s ease}
-.wrap{max-width:720px;margin:0 auto;padding:0 18px calc(48px + env(safe-area-inset-bottom))}
+  <meta charset="UTF-8" />
+  <link rel="icon" href="data:," />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>2027/1/29（五）Serena 的東京專屬日｜三方案完整單日計畫</title>
+  <meta name="description" content="2027/1/29（五）Serena 的東京專屬日三方案：六本木、表參道南青山、麻布台之丘，上野飯店出發免轉車完整單日旅遊計畫。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F7F4EF;
+      --surface: #FFFFFF;
+      --ink: #1C1B19;
+      --ink-soft: #5C574F;
+      --ink-muted: #8A837A;
+      --line: rgba(28, 27, 25, 0.08);
+      --line-strong: rgba(28, 27, 25, 0.14);
+      --accent: #C36B58;
+      --accent-dark: #A35342;
+      --accent-soft: #F8EEEA;
+      --sage: #4F675C;
+      --sage-soft: #EEF3F0;
+      --serif: "Noto Serif TC", "Songti TC", Georgia, serif;
+      --sans: "Noto Sans TC", -apple-system, BlinkMacSystemFont, "PingFang TC", "Hiragino Sans", sans-serif;
+      --pad: 20px;
+      --max: 1120px;
+      --bottom-h: 76px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: calc(var(--bottom-h) + env(safe-area-inset-bottom));
+    }
+    button, input { font-family: inherit; }
+    img { display: block; max-width: 100%; }
+    a { color: var(--accent-dark); }
 
-/* hero */
-.hero{padding:52px 0 28px;position:relative}
-.eyebrow{font-size:12px;letter-spacing:.28em;color:var(--terra);font-weight:500;margin:0 0 14px}
-.hero h1{font-family:var(--serif);font-weight:600;font-size:clamp(30px,8vw,44px);line-height:1.35;margin:0 0 6px;letter-spacing:.02em}
-.hero h1 small{display:block;font-size:.55em;color:var(--ink2);font-weight:500;letter-spacing:.12em;margin-top:8px}
-.rule{width:44px;height:1px;background:var(--terra);margin:22px 0}
-.letter p{margin:0 0 14px;color:var(--ink2)}
-.letter p strong{color:var(--ink);font-weight:500}
-.letter .sign{font-family:var(--serif);color:var(--ink);text-align:right;margin-top:6px}
+    .masthead {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 18px var(--pad) 12px;
+    }
+    .mast-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 6px;
+    }
+    .mast-top .eyebrow { margin: 0; }
+    .eyebrow {
+      margin: 0 0 6px;
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      font-weight: 700;
+      color: var(--accent-dark);
+    }
+    h1 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: 30px;
+      line-height: 1.2;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+    .subtitle {
+      margin: 8px 0 0;
+      color: var(--ink-soft);
+      font-size: 13.5px;
+      line-height: 1.45;
+    }
+    .overview-btn {
+      flex: none;
+      border: 1px solid var(--line-strong);
+      background: rgba(255,255,255,0.72);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
 
-/* context */
-.ctx{margin:26px 0 8px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 18px 14px;box-shadow:var(--shadow)}
-.ctx h2{font-family:var(--serif);font-size:15px;font-weight:600;margin:0 0 12px;letter-spacing:.08em;color:var(--sage)}
-.tl{list-style:none;margin:0;padding:0}
-.tl li{display:grid;grid-template-columns:92px 1fr;gap:10px;padding:8px 0;border-top:1px dashed var(--line);font-size:14.5px;color:var(--ink2)}
-.tl li:first-child{border-top:0}
-.tl .d{font-variant-numeric:tabular-nums;color:var(--ink3);font-size:13.5px;padding-top:2px}
-.tl li.now{color:var(--ink)}
-.tl li.now .d{color:var(--terra);font-weight:700}
-.tl li.now b{color:var(--terra-deep);font-weight:700}
-.ctx .note{font-size:12.5px;color:var(--ink3);margin:10px 0 0}
-.refs{margin:14px 0 0}
-.refs summary{cursor:pointer;font-size:13.5px;color:var(--sage);list-style:none;padding:6px 0}
-.refs summary::-webkit-details-marker{display:none}
-.refs summary::before{content:"＋ ";}
-.refs[open] summary::before{content:"－ ";}
-.refs ul{margin:4px 0 0;padding-left:1.2em;font-size:13.5px;color:var(--ink2)}
-.refs li{margin:4px 0}
+    .seg-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      padding: 8px var(--pad) 10px;
+      background: rgba(247, 244, 239, 0.78);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+    .seg {
+      max-width: var(--max);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      padding: 4px;
+      background: rgba(28, 27, 25, 0.06);
+      border-radius: 999px;
+    }
+    .seg button {
+      border: 0;
+      background: transparent;
+      color: var(--ink-soft);
+      border-radius: 999px;
+      min-height: 40px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .seg button.is-active {
+      background: #fff;
+      color: var(--ink);
+      box-shadow: 0 1px 4px rgba(28,27,25,0.08);
+    }
 
-.status{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:18px 2px 0;font-size:12.5px;color:var(--ink3)}
-.linkbtn{background:none;border:0;padding:8px 4px;color:var(--ink3);text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-size:12.5px}
+    .plan-panel { display: none; }
+    .plan-panel.is-active { display: block; }
 
-/* sections */
-.sec{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px 18px 22px;margin:18px 0;box-shadow:var(--shadow);scroll-margin-top:16px}
-.sec .num{font-family:var(--serif);font-size:13px;letter-spacing:.2em;color:var(--terra);margin:0 0 6px}
-.sec h2{font-family:var(--serif);font-weight:600;font-size:21px;line-height:1.45;margin:0 0 6px}
-.sec .hint{font-size:13.5px;color:var(--ink3);margin:0 0 14px}
-.q{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
-.q:first-of-type{margin-top:6px;padding-top:0;border-top:0}
-.q h3{font-size:16px;font-weight:500;margin:0 0 4px;line-height:1.6}
-.q h3 .opt{font-size:12px;color:var(--ink3);font-weight:400;margin-left:6px;white-space:nowrap}
-.q .sub{font-size:13px;color:var(--ink3);margin:0 0 12px}
+    .hero {
+      position: relative;
+      margin: 0;
+      background: #ddd6cc;
+    }
+    .hero img {
+      width: 100%;
+      height: 332px;
+      object-fit: cover;
+      cursor: zoom-in;
+    }
+    .hero-copy {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      padding: 48px var(--pad) 18px;
+      color: #fff;
+      background: linear-gradient(180deg, rgba(16,14,12,0) 0%, rgba(16,14,12,0.72) 100%);
+      pointer-events: none;
+    }
+    .kicker {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      background: rgba(195, 107, 88, 0.94);
+      border-radius: 999px;
+      padding: 3px 9px;
+      margin-bottom: 8px;
+    }
+    .hero h2 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: 22px;
+      line-height: 1.25;
+      font-weight: 700;
+    }
+    .hero p {
+      margin: 6px 0 0;
+      font-size: 13px;
+      line-height: 1.45;
+      color: rgba(255,255,255,0.9);
+      max-width: 36em;
+    }
 
-.chips{display:flex;flex-wrap:wrap;gap:9px}
-.chip{appearance:none;-webkit-appearance:none;border:1px solid var(--line2);background:#fff;border-radius:999px;padding:10px 16px;min-height:44px;font-size:15px;line-height:1.4;cursor:pointer;text-align:left;transition:background .15s,border-color .15s,color .15s,transform .08s;-webkit-tap-highlight-color:transparent;user-select:none}
-.chip:active{transform:scale(.97)}
-.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
-.chip:focus-visible{outline:2px solid var(--terra);outline-offset:2px}
-.chip .ck{display:inline-block;width:0;overflow:hidden;transition:width .15s;opacity:.9}
-.chip[aria-pressed="true"] .ck{width:1.1em}
-.chip.nogo[aria-pressed="true"]{background:var(--terra-deep);border-color:var(--terra-deep)}
+    .stats {
+      max-width: var(--max);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-bottom: 1px solid var(--line);
+      background: var(--bg);
+    }
+    .stat {
+      padding: 12px 6px 11px;
+      text-align: center;
+      border-right: 1px solid var(--line);
+    }
+    .stat:last-child { border-right: 0; }
+    .stat span {
+      display: block;
+      font-size: 11px;
+      color: var(--ink-muted);
+      letter-spacing: 0.06em;
+      font-weight: 700;
+    }
+    .stat strong {
+      display: block;
+      margin-top: 2px;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
 
-/* categories + progressive disclosure */
-.cats{display:grid;gap:10px}
-.cat{border:1px solid var(--line2);border-radius:14px;background:#fff;overflow:hidden;transition:border-color .2s,background .2s}
-.cat.on{border-color:var(--sage);background:#FCFDFC}
-.cat-head{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;padding:12px 14px;background:none;border:0;cursor:pointer;text-align:left;-webkit-tap-highlight-color:transparent}
-.cat-ico{flex:0 0 40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--paper);font-size:20px;transition:background .2s}
-.cat.on .cat-ico{background:var(--sage-soft)}
-.cat-txt{flex:1;min-width:0}
-.cat-txt b{display:block;font-weight:500;font-size:16px;line-height:1.45}
-.cat-txt span{display:block;font-size:13px;color:var(--ink3);line-height:1.5}
-.cat-box{flex:0 0 24px;height:24px;border-radius:50%;border:1.5px solid var(--line2);display:grid;place-items:center;color:#fff;font-size:14px;transition:background .2s,border-color .2s}
-.cat.on .cat-box{background:var(--sage);border-color:var(--sage)}
-.cat-box::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px);opacity:0}
-.cat.on .cat-box::after{opacity:1}
-.cat-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .28s ease}
-.cat.open .cat-body{grid-template-rows:1fr}
-.cat-body>div{overflow:hidden}
-.cat-inner{padding:2px 14px 16px 66px;border-top:1px dashed var(--line);margin-top:0}
-.cat-inner .lbl{font-size:12.5px;color:var(--sage);margin:12px 0 8px;letter-spacing:.04em}
-.cat-inner .chip{font-size:14px;padding:8px 13px;min-height:40px}
-.cat-inner .chip[aria-pressed="true"]{background:var(--sage);border-color:var(--sage)}
-.cat-inner input[type=text]{margin-top:10px}
-@media (max-width:420px){.cat-inner{padding-left:14px}}
+    .block {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 26px 0 6px;
+    }
+    .block-head {
+      padding: 0 var(--pad);
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .block-kicker {
+      display: block;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      font-weight: 700;
+      color: var(--accent-dark);
+      margin-bottom: 4px;
+    }
+    .block h3 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: 22px;
+      line-height: 1.25;
+    }
+    .block-head p {
+      margin: 4px 0 0;
+      color: var(--ink-soft);
+      font-size: 13px;
+    }
+    .counter {
+      flex: none;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      letter-spacing: 0.04em;
+      padding-bottom: 2px;
+    }
 
-.cond{display:grid;grid-template-rows:0fr;transition:grid-template-rows .28s ease}
-.cond.show{grid-template-rows:1fr}
-.cond>div{overflow:hidden}
-.cond .inner{margin-top:14px;padding:14px;background:var(--paper);border-radius:12px}
-.cond .inner .lbl{font-size:13.5px;margin:0 0 10px;color:var(--ink2)}
+    .rail-wrap { position: relative; }
+    .rail {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-padding-left: var(--pad);
+      padding: 2px var(--pad) 8px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .rail::-webkit-scrollbar { display: none; }
+    .rail-card {
+      flex: 0 0 82%;
+      scroll-snap-align: start;
+      margin: 0;
+      background: var(--surface);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 1px 0 var(--line);
+    }
+    .shop-rail .rail-card { flex-basis: 72%; }
+    .rail-card img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      cursor: zoom-in;
+      background: #e7e0d6;
+    }
+    .rail-card figcaption { padding: 10px 12px 13px; }
+    .rail-card strong {
+      display: block;
+      font-size: 15px;
+      line-height: 1.35;
+    }
+    .rail-card figcaption span.note {
+      display: block;
+      margin-top: 2px;
+      color: var(--ink-soft);
+      font-size: 12.5px;
+      line-height: 1.4;
+    }
+    .photo-wrap { position: relative; }
+    .badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(255,255,255,0.92);
+      color: var(--ink);
+      font-size: 11px;
+      font-weight: 700;
+      border-radius: 999px;
+      padding: 3px 8px;
+      pointer-events: none;
+    }
 
-input[type=text],textarea{width:100%;border:1px solid var(--line2);border-radius:12px;background:#fff;padding:12px 14px;font-size:16px;line-height:1.6;outline:none;transition:border-color .15s,box-shadow .15s}
-textarea{min-height:96px;resize:vertical}
-input[type=text]:focus,textarea:focus{border-color:var(--terra);box-shadow:0 0 0 3px rgba(181,103,77,.12)}
-.field{margin-top:12px}
-.field label{display:block;font-size:13.5px;color:var(--ink2);margin:0 0 6px}
-::placeholder{color:#B3ABA2}
+    .rail-nav { display: none; }
+    .chips {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 0 var(--pad) 12px;
+      scrollbar-width: none;
+    }
+    .chips::-webkit-scrollbar { display: none; }
+    .chip {
+      flex: none;
+      border: 1px solid var(--line-strong);
+      background: transparent;
+      color: var(--ink-soft);
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .chip.is-active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #fff;
+    }
+    .shop-tools {
+      padding: 0 var(--pad) 4px;
+      display: flex;
+      justify-content: flex-end;
+    }
+    .text-btn {
+      border: 0;
+      background: transparent;
+      color: var(--accent-dark);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 4px 0;
+    }
+    .shop-rail.is-expanded {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      overflow: visible;
+      padding: 2px var(--pad) 8px;
+    }
+    .shop-rail.is-expanded .rail-card { flex: none; width: auto; }
+    .rail-card.is-hidden { display: none; }
 
-/* actions */
-.actions{margin:26px 0 0;text-align:center}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;border-radius:999px;border:1px solid transparent;font-size:16.5px;font-weight:500;cursor:pointer;padding:12px 20px;transition:opacity .15s,transform .08s;-webkit-tap-highlight-color:transparent}
-.btn:active{transform:scale(.985)}
-.btn-primary{background:var(--terra);color:#fff;box-shadow:0 6px 18px rgba(181,103,77,.25)}
-.btn-dark{background:var(--ink);color:#fff}
-.btn-line{background:#06C755;color:#fff}
-.btn-ghost{background:#fff;border-color:var(--line2);color:var(--ink)}
-.actions .fine{font-size:12.5px;color:var(--ink3);margin:10px 0 0}
+    .timeline-head {
+      padding: 0 var(--pad);
+      margin-bottom: 4px;
+    }
+    .timeline-head .meta {
+      color: var(--ink-muted);
+      font-size: 13px;
+      margin: 4px 0 0;
+    }
+    .timeline {
+      padding: 8px var(--pad) 0;
+    }
+    .stop {
+      display: grid;
+      grid-template-columns: 18px 1fr;
+      gap: 12px;
+      position: relative;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .stop:last-child { border-bottom: 0; }
+    .dot {
+      width: 9px;
+      height: 9px;
+      margin-top: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px var(--accent-soft);
+    }
+    .stop::before {
+      content: "";
+      position: absolute;
+      left: 4px;
+      top: 28px;
+      bottom: -8px;
+      width: 1px;
+      background: var(--line-strong);
+    }
+    .stop:last-child::before { display: none; }
+    .time-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+    .time {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--ink);
+      background: rgba(28,27,25,0.06);
+      border-radius: 999px;
+      padding: 3px 8px;
+    }
+    .tag {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+    .tag.flex {
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      border-radius: 999px;
+      padding: 2px 8px;
+    }
+    .rating {
+      font-size: 12px;
+      font-weight: 700;
+      color: #8A6230;
+    }
+    .stop h4 {
+      margin: 0;
+      font-size: 16.5px;
+      line-height: 1.35;
+      font-weight: 700;
+    }
+    .stop .sum {
+      margin: 4px 0 0;
+      color: var(--ink-soft);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    details.more {
+      margin-top: 8px;
+    }
+    details.more summary {
+      cursor: pointer;
+      list-style: none;
+      color: var(--accent-dark);
+      font-size: 13px;
+      font-weight: 700;
+      width: fit-content;
+    }
+    details.more summary::-webkit-details-marker { display: none; }
+    details.more summary::after { content: " ▾"; }
+    details.more[open] summary::after { content: " ▴"; }
+    details.more ul {
+      margin: 8px 0 0;
+      padding: 0;
+      list-style: none;
+      color: var(--ink-soft);
+      font-size: 13px;
+    }
+    details.more li { margin: 0 0 4px; }
+    .links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .links a {
+      font-size: 12.5px;
+      font-weight: 700;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(163, 83, 66, 0.35);
+    }
 
-.result{display:none;margin:22px 0 0;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px 18px;box-shadow:var(--shadow);scroll-margin-top:16px}
-.result.show{display:block}
-.result h2{font-family:var(--serif);font-weight:600;font-size:20px;margin:0 0 4px}
-.result .hint{font-size:13.5px;color:var(--ink3);margin:0 0 14px}
-.summary{white-space:pre-wrap;word-break:break-word;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px;font-size:15px;line-height:1.8;margin:0}
-.share{display:grid;gap:10px;margin-top:16px}
-@media (min-width:600px){.share{grid-template-columns:1fr 1fr}}
-.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:999px;font-size:14.5px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:60;max-width:90vw;text-align:center}
-.toast.show{opacity:1;transform:translate(-50%,0)}
-footer{margin:36px 0 0;text-align:center;font-size:12px;color:var(--ink3);letter-spacing:.08em}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-</style>
+    .split {
+      margin-top: 10px;
+      border-top: 1px solid var(--line);
+    }
+    .split-pane { padding: 12px 0 4px; }
+    .split-pane + .split-pane { border-top: 1px solid var(--line); }
+    .split-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      margin-bottom: 3px;
+    }
+    .split-pane.serena .split-label { color: var(--accent-dark); }
+    .split-pane.john .split-label { color: var(--sage); }
+    .split-pane h5 {
+      margin: 0 0 4px;
+      font-size: 15px;
+    }
+    .split-pane p {
+      margin: 0;
+      color: var(--ink-soft);
+      font-size: 13.5px;
+    }
+
+    .honest {
+      margin: 8px var(--pad) 8px;
+      padding: 4px 0;
+    }
+    .honest h3 {
+      margin: 0 0 8px;
+      font-family: var(--serif);
+      font-size: 20px;
+    }
+    .honest-row {
+      padding: 12px 0;
+      border-top: 1px solid var(--line);
+    }
+    .honest-row strong {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 3px;
+    }
+    .honest-row.pro strong { color: var(--sage); }
+    .honest-row.con strong { color: var(--accent-dark); }
+    .honest-row p {
+      margin: 0;
+      color: var(--ink-soft);
+      font-size: 14px;
+    }
+
+    footer.site {
+      max-width: var(--max);
+      margin: 18px auto 8px;
+      padding: 16px var(--pad) 8px;
+      color: var(--ink-muted);
+      font-size: 12px;
+      text-align: center;
+    }
+
+    .cta {
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+      background: rgba(247, 244, 239, 0.82);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-top: 1px solid var(--line);
+    }
+    .cta-plan {
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .cta-plan small {
+      display: block;
+      font-weight: 500;
+      color: var(--ink-muted);
+      font-size: 11.5px;
+    }
+    .cta button {
+      border: 0;
+      background: var(--accent);
+      color: #fff;
+      border-radius: 999px;
+      padding: 12px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 18, 16, 0.42);
+      z-index: 60;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .2s ease;
+    }
+    .sheet-backdrop.is-open { opacity: 1; pointer-events: auto; }
+    .sheet {
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      z-index: 70;
+      background: #fff;
+      border-radius: 22px 22px 0 0;
+      padding: 10px 18px calc(18px + env(safe-area-inset-bottom));
+      transform: translateY(110%);
+      transition: transform .28s ease;
+      max-height: min(86vh, 720px);
+      overflow: auto;
+      box-shadow: 0 -12px 40px rgba(0,0,0,0.12);
+    }
+    .sheet.is-open { transform: translateY(0); }
+    .sheet-handle {
+      width: 42px;
+      height: 4px;
+      border-radius: 99px;
+      background: #ddd6cc;
+      margin: 4px auto 12px;
+    }
+    .sheet h2 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: 22px;
+    }
+    .sheet .lead {
+      margin: 6px 0 12px;
+      color: var(--ink-soft);
+      font-size: 13.5px;
+    }
+    .sheet-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      border: 0;
+      background: rgba(28,27,25,0.06);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 18px;
+      cursor: pointer;
+    }
+    .note-box {
+      background: #FBF6EE;
+      border-radius: 14px;
+      padding: 10px 12px;
+      color: var(--ink-soft);
+      font-size: 13px;
+      margin-bottom: 12px;
+    }
+    .cmp {
+      width: 100%;
+      text-align: left;
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+    .cmp strong { display: block; font-size: 15px; }
+    .cmp span { display: block; color: var(--ink-soft); font-size: 13px; margin-top: 2px; }
+    .pick {
+      display: block;
+      width: 100%;
+      text-align: left;
+      border: 1px solid var(--line-strong);
+      background: #fff;
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+    .pick.is-selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .pick strong { display: block; }
+    .pick span { display: block; color: var(--ink-soft); font-size: 13px; margin-top: 2px; }
+    .memo-label {
+      display: block;
+      margin: 10px 0 6px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .memo {
+      width: 100%;
+      border: 1px solid var(--line-strong);
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 15px;
+      background: #fff;
+    }
+    .reply {
+      margin: 10px 0;
+      background: var(--bg);
+      border-radius: 12px;
+      padding: 10px 12px;
+      white-space: pre-wrap;
+      font-size: 14px;
+    }
+    .copy {
+      width: 100%;
+      border: 0;
+      background: var(--ink);
+      color: #fff;
+      border-radius: 999px;
+      padding: 13px 16px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(92px + env(safe-area-inset-bottom));
+      transform: translateX(-50%) translateY(8px);
+      background: var(--ink);
+      color: #fff;
+      border-radius: 999px;
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .2s ease, transform .2s ease;
+      z-index: 90;
+    }
+    .toast.is-on { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(18, 16, 14, 0.94);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 56px 48px 72px;
+    }
+    .lightbox.is-open { display: flex; }
+    .lightbox img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+    .lightbox button {
+      position: absolute;
+      border: 0;
+      background: rgba(255,255,255,0.16);
+      color: #fff;
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      font-size: 26px;
+      cursor: pointer;
+    }
+    .lb-close { top: 12px; right: 12px; }
+    .lb-prev { left: 8px; top: 50%; transform: translateY(-50%); }
+    .lb-next { right: 8px; top: 50%; transform: translateY(-50%); }
+    .lb-caption {
+      position: absolute;
+      left: 16px; right: 16px; bottom: 18px;
+      color: #fff;
+      text-align: center;
+      font-size: 13px;
+    }
+
+    @media (min-width: 900px) {
+      h1 { font-size: 40px; }
+      .hero { max-width: var(--max); margin: 8px auto 0; border-radius: 24px; overflow: hidden; }
+      .hero img { height: 380px; }
+      .hero h2 { font-size: 36px; }
+      .hero-copy { padding: 64px 32px 28px; }
+      .stats { margin-top: 0; }
+      .rail-card { flex-basis: 340px; }
+      .shop-rail .rail-card { flex-basis: 280px; }
+      .rail-nav {
+        display: flex;
+        gap: 6px;
+      }
+      .rail-nav button {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        border: 1px solid var(--line-strong);
+        background: #fff;
+        cursor: pointer;
+        font-size: 18px;
+      }
+      .atmo-rail {
+        display: grid;
+        grid-template-columns: 1.4fr 1fr 1fr;
+        grid-template-rows: auto auto;
+        gap: 12px;
+        overflow: visible;
+        padding: 2px var(--pad) 8px;
+      }
+      .atmo-rail .rail-card { flex: none; }
+      .atmo-rail .rail-card:first-child {
+        grid-row: 1 / span 2;
+      }
+      .atmo-rail .rail-card:first-child img { height: 100%; aspect-ratio: auto; min-height: 420px; }
+      .shop-rail.is-expanded { grid-template-columns: repeat(3, 1fr); }
+      .split { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+      .split-pane + .split-pane { border-top: 0; border-left: 1px solid var(--line); padding-left: 24px; }
+      .sheet {
+        left: 50%;
+        right: auto;
+        width: min(520px, calc(100% - 32px));
+        transform: translate(-50%, 110%);
+        border-radius: 22px;
+        bottom: 24px;
+      }
+      .sheet.is-open { transform: translate(-50%, 0); }
+      .cta { padding-left: max(16px, calc((100% - var(--max)) / 2)); padding-right: max(16px, calc((100% - var(--max)) / 2)); }
+    }
+  </style>
 </head>
 <body>
-<div class="progress" aria-hidden="true"><i id="bar"></i></div>
-<main class="wrap">
-
-<header class="hero">
-  <p class="eyebrow">2027.01.29 FRI ｜ 旅程第 9 天</p>
-  <h1>給妳的<br>1/29 東京專屬日<small>這一天，以妳為核心</small></h1>
-  <div class="rule"></div>
-  <div class="letter">
-    <p>Serena，</p>
-    <p>1/29（五）原本排的行程拿掉了，所以這一天<strong>整個空了出來</strong>。我想把這一天完完整整留給妳：<strong>由妳決定這天要怎麼過</strong>，我來負責把它安排好。</p>
-    <p>下面沒有標準答案，也<strong>不預設妳想做什麼</strong>。想好好休息、想吃東西、想看點什麼、想散步、想逛逛、想一個人待著，或什麼都不排，都可以。選項只是方便點，<strong>不想選的可以跳過</strong>，也可以直接用寫的。</p>
-    <p class="sign">— 老公</p>
-  </div>
-
-  <section class="ctx" aria-label="這一天在旅程中的位置">
-    <h2>這一天在旅程中的位置</h2>
-    <ul class="tl">
-      <li><span class="d">1/23 – 1/27</span><span>越後湯澤滑雪，連滑好幾天</span></li>
-      <li><span class="d">1/28（四）</span><span>熱海一日遊，晚上回到東京</span></li>
-      <li class="now"><span class="d">1/29（五）</span><span><b>妳的專屬日</b>：住在上野，不用收行李、不用換飯店，整天都可以自由安排</span></li>
-      <li><span class="d">1/30（六）</span><span>寶可夢樂園，戶外走路比較多</span></li>
-      <li><span class="d">1/31（日）</span><span>搭機回台灣</span></li>
-    </ul>
-    <p class="note">放在這裡只是讓妳知道前後幾天大概的狀況，不會限制妳的選擇。</p>
-    <details class="refs">
-      <summary>一些可以參考、也可以完全忽略的小事</summary>
-      <ul>
-        <li>我們家平常早上不太趕，睡飽再出發也沒關係。</li>
-        <li>一個半天放一個重點加一頓好吃的，通常比較舒服；但妳想排滿或全部留白都可以。</li>
-        <li>一月的東京偏冷，室內、戶外都可以依妳當天的感覺選。</li>
-        <li>上野、淺草、秋葉原、東京車站、銀座、台場、迪士尼、晴空塔這些我們去過很多次；如果妳就是想再去哪裡，照樣可以寫。</li>
-        <li>晚上的時間很有彈性，想早點回去休息或晚一點再回來都可以。</li>
-      </ul>
-    </details>
-  </section>
-
-  <div class="status">
-    <span id="saved">填到一半會自動存起來，重新整理也不會不見</span>
-    <button type="button" class="linkbtn" id="reset">清除重填</button>
-  </div>
-</header>
-
-<form id="form" novalidate autocomplete="off">
-
-<!-- 1 -->
-<section class="sec" data-sec>
-  <p class="num">01</p>
-  <h2>這一天，妳最想要的是什麼樣子？</h2>
-  <div class="q" data-q="mood" data-type="multi" data-max="2">
-    <p class="sub">最多選 2 個；也可以都不選，直接寫。</p>
-    <div class="chips">
-      <button type="button" class="chip" data-v="好好放鬆、恢復體力"><span class="ck">✓ </span>好好放鬆、恢復體力</button>
-      <button type="button" class="chip" data-v="有一段屬於自己的時間"><span class="ck">✓ </span>有一段屬於自己的時間</button>
-      <button type="button" class="chip" data-v="吃到喜歡的東西"><span class="ck">✓ </span>吃到喜歡的東西</button>
-      <button type="button" class="chip" data-v="看點美的、有質感的東西"><span class="ck">✓ </span>看點美的、有質感的東西</button>
-      <button type="button" class="chip" data-v="隨興走走、不排行程"><span class="ck">✓ </span>隨興走走、不排行程</button>
-      <button type="button" class="chip" data-v="去逛逛、找喜歡的東西"><span class="ck">✓ </span>去逛逛、找喜歡的東西</button>
-      <button type="button" class="chip" data-v="有一點特別的體驗"><span class="ck">✓ </span>有一點特別的體驗</button>
-      <button type="button" class="chip" data-v="和家人一起度過"><span class="ck">✓ </span>和家人一起度過</button>
-      <button type="button" class="chip" data-v="還沒想好，想到時候再決定"><span class="ck">✓ </span>還沒想好，想到時候再決定</button>
+  <header class="masthead">
+    <div class="mast-top">
+      <p class="eyebrow">2027.01.29 FRI · TOKYO</p>
+      <button type="button" class="overview-btn" id="overviewBtn">三案速覽</button>
     </div>
-    <div class="field"><input type="text" data-text="mood_other" placeholder="其他：用妳自己的話形容也可以"></div>
-  </div>
-</section>
+    <h1>Serena 的東京專屬日</h1>
+    <p class="subtitle">上野飯店出發 · 免轉車 · 留給 Serena 獨處買衣服</p>
+  </header>
 
-<!-- 2 -->
-<section class="sec" data-sec>
-  <p class="num">02</p>
-  <h2>當天的節奏與體力</h2>
-  <p class="hint">前面幾天滑雪、隔天又要走很多路，先讓我知道妳那天大概想用什麼步調。</p>
-
-  <div class="q" data-q="energy" data-type="single">
-    <h3>經過前幾天，妳覺得自己的體力會是？</h3>
-    <div class="chips">
-      <button type="button" class="chip" data-v="應該會有點累，想輕鬆一點">應該會有點累，想輕鬆一點</button>
-      <button type="button" class="chip" data-v="普通，正常活動沒問題">普通，正常活動沒問題</button>
-      <button type="button" class="chip" data-v="精神很好，想好好玩">精神很好，想好好玩</button>
-      <button type="button" class="chip" data-v="到時候再看">到時候再看</button>
+  <nav class="seg-wrap" aria-label="切換單日方案">
+    <div class="seg" role="tablist">
+      <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-target="plan-a">A 六本木 ★</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-target="plan-b">B 表參道</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-target="plan-c">C 麻布台</button>
     </div>
-  </div>
+  </nav>
 
-  <div class="q" data-q="start" data-type="single">
-    <h3>那天大概幾點想開始出門？</h3>
-    <div class="chips">
-      <button type="button" class="chip" data-v="睡到自然醒再說">睡到自然醒再說</button>
-      <button type="button" class="chip" data-v="早上（10 點前）">早上（10 點前）</button>
-      <button type="button" class="chip" data-v="接近中午">接近中午</button>
-      <button type="button" class="chip" data-v="下午才出門">下午才出門</button>
-      <button type="button" class="chip" data-v="不一定要出門，待在附近也可以">不一定要出門，待在附近也可以</button>
-    </div>
-  </div>
-
-  <div class="q" data-q="distance" data-type="single">
-    <h3>願意為了想去的地方搭車多遠？</h3>
-    <div class="chips">
-      <button type="button" class="chip" data-v="走上野附近就好">走上野附近就好</button>
-      <button type="button" class="chip" data-v="搭車 30 分鐘內">搭車 30 分鐘內</button>
-      <button type="button" class="chip" data-v="搭車 1 小時左右也可以">搭車 1 小時左右也可以</button>
-      <button type="button" class="chip" data-v="只要值得，遠一點沒關係">只要值得，遠一點沒關係</button>
-      <button type="button" class="chip" data-v="看地點再決定">看地點再決定</button>
-    </div>
-  </div>
-
-  <div class="q" data-q="inout" data-type="single">
-    <h3>一月的天氣，室內或戶外妳比較喜歡？</h3>
-    <div class="chips">
-      <button type="button" class="chip" data-v="盡量室內，不想吹冷風">盡量室內，不想吹冷風</button>
-      <button type="button" class="chip" data-v="室內為主，短短在外面走一下可以">室內為主，短短在外面走一下可以</button>
-      <button type="button" class="chip" data-v="天氣好的話，想在戶外走走">天氣好的話，想在戶外走走</button>
-      <button type="button" class="chip" data-v="都可以">都可以</button>
-    </div>
-  </div>
-
-  <div class="q" data-q="density" data-type="single">
-    <h3>一天排多少比較剛好？</h3>
-    <div class="chips">
-      <button type="button" class="chip" data-v="整天留白，什麼都不排">整天留白，什麼都不排</button>
-      <button type="button" class="chip" data-v="一個重點就好">一個重點就好</button>
-      <button type="button" class="chip" data-v="一到兩個重點">一到兩個重點</button>
-      <button type="button" class="chip" data-v="可以多排一點">可以多排一點</button>
-      <button type="button" class="chip" data-v="不要先排死，當天再決定">不要先排死，當天再決定</button>
-    </div>
-  </div>
-</section>
-
-<!-- 3 -->
-<section class="sec" data-sec>
-  <p class="num">03</p>
-  <h2>想和誰一起過這一天？</h2>
-  <div class="q" data-q="company" data-type="multi">
-    <p class="sub">可以複選，例如上午一起、下午自己。</p>
-    <div class="chips">
-      <button type="button" class="chip" data-v="整天都是我的 Me Time，老公帶小孩去玩"><span class="ck">✓ </span>整天都是我的 Me Time，老公帶小孩去玩</button>
-      <button type="button" class="chip" data-v="中間留一段時間給我自己"><span class="ck">✓ </span>中間留一段時間給我自己</button>
-      <button type="button" class="chip" data-v="和老公兩個人，有點約會的感覺"><span class="ck">✓ </span>和老公兩個人，有點約會的感覺</button>
-      <button type="button" class="chip" data-v="一家三口一起，輕鬆慢慢走"><span class="ck">✓ </span>一家三口一起，輕鬆慢慢走</button>
-      <button type="button" class="chip" data-v="看當天的地點和內容再決定"><span class="ck">✓ </span>看當天的地點和內容再決定</button>
-    </div>
-    <div class="field"><input type="text" data-text="company_other" placeholder="其他想法（例如：只有晚上想自己）"></div>
-    <div class="cond" id="aloneCond" data-cond>
-      <div><div class="inner">
-        <div class="q" data-q="alone_len" data-type="single" style="margin:0;padding:0;border:0">
-          <p class="lbl">如果有自己的時間，大概多長比較好？<span class="opt" style="color:var(--ink3);font-size:12px">（可不選）</span></p>
-          <div class="chips">
-            <button type="button" class="chip" data-v="1～2 小時">1～2 小時</button>
-            <button type="button" class="chip" data-v="2～3 小時">2～3 小時</button>
-            <button type="button" class="chip" data-v="半天">半天</button>
-            <button type="button" class="chip" data-v="幾乎一整天">幾乎一整天</button>
-            <button type="button" class="chip" data-v="不用特別抓時間">不用特別抓時間</button>
-          </div>
+  <main>
+    <article id="plan-a" class="plan-panel is-active" role="tabpanel">
+      <div class="hero">
+        <img src="images/a-hero-roppongi.jpg" alt="六本木之丘東京 City View 景觀" />
+        <div class="hero-copy">
+          <span class="kicker">★ 首選推薦・最均衡也最不折騰</span>
+          <h2>方案 A｜六本木全室內藝文與購物日</h2>
+          <p>一條線直通六本木之丘，森美術館互動特展、同一棟分頭逛街與小王子展、夜景與蔦屋書店收尾。</p>
         </div>
-        <div class="q" data-q="alone_when" data-type="multi" style="margin-top:14px">
-          <p class="lbl">比較想在哪個時段？<span style="color:var(--ink3);font-size:12px">（可複選，可不選）</span></p>
-          <div class="chips">
-            <button type="button" class="chip" data-v="早上"><span class="ck">✓ </span>早上</button>
-            <button type="button" class="chip" data-v="下午"><span class="ck">✓ </span>下午</button>
-            <button type="button" class="chip" data-v="晚上"><span class="ck">✓ </span>晚上</button>
-            <button type="button" class="chip" data-v="都可以"><span class="ck">✓ </span>都可以</button>
+      </div>
+      <div class="stats" aria-label="方案重點">
+        <div class="stat"><span>車程</span><strong>22–27 分</strong></div>
+        <div class="stat"><span>轉車</span><strong>0 次</strong></div>
+        <div class="stat"><span>室內</span><strong>約 95%</strong></div>
+        <div class="stat"><span>買衣</span><strong>★★★★☆</strong></div>
+      </div>
+
+      <section class="block" aria-label="六本木的氛圍與藝文">
+        <div class="block-head">
+          <div>
+            <span class="block-kicker">SERENA'S VIEW · 氛圍</span>
+            <h3>六本木的氛圍與藝文</h3>
+            <p>左右滑動看畫報，點照片可放大。</p>
           </div>
+          <div class="rail-nav"><button type="button" data-rail-prev aria-label="上一張">‹</button><button type="button" data-rail-next aria-label="下一張">›</button></div>
+          <div class="counter" data-counter>1 / 5</div>
         </div>
-      </div></div>
-    </div>
-  </div>
-</section>
+        <div class="rail atmo-rail" data-rail>
+          <figure class="rail-card"><img src="images/a-atmo-keyaki.jpg" alt="六本木之丘櫸坂通與東京鐵塔" loading="lazy" /><figcaption><strong>六本木之丘・櫸坂通</strong><span class="note">林蔭大道與東京鐵塔同框的都會街景</span></figcaption></figure>
+          <figure class="rail-card"><img src="images/a-atmo-mori.jpg" alt="森美術館《森万里子：燦燦》展場大型作品" loading="lazy" /><figcaption><strong>森美術館《森万里子：燦燦》</strong><span class="note">東京展場裡的大型繪畫，色彩柔和、空間開闊</span></figcaption></figure>
+          <figure class="rail-card"><img src="images/a-atmo-mori3.jpg" alt="森美術館《森万里子：燦燦》粉色光影投影" loading="lazy" /><figcaption><strong>《燦燦》光影空間</strong><span class="note">粉色海面與落日投影，適合慢慢看的展間</span></figcaption></figure>
+          <figure class="rail-card"><img src="images/a-atmo-tsutaya-cafe.jpg" alt="六本木蔦屋書店咖啡座" loading="lazy" /><figcaption><strong>六本木蔦屋書店</strong><span class="note">書架旁的咖啡座，晚上也能坐下來休息</span></figcaption></figure>
+          <figure class="rail-card"><img src="images/a-atmo-midtown.jpg" alt="東京中城建築外觀" loading="lazy" /><figcaption><strong>東京中城</strong><span class="note">玻璃帷幕與綠樹中庭，延伸逛街的質感街區</span></figcaption></figure>
+        </div>
+      </section>
 
-<!-- 4 -->
-<section class="sec" data-sec>
-  <p class="num">04</p>
-  <h2>有哪些類型的事，會讓妳覺得這天很棒？</h2>
-  <p class="hint">可以複選，也可以都不選。點選之後會展開更細的選項，想細講再選就好。</p>
-  <div class="cats" id="cats">
-
-    <div class="cat" data-cat="rest">
-      <button type="button" class="cat-head" aria-expanded="false" aria-pressed="false">
-        <span class="cat-ico" aria-hidden="true">♨️</span>
-        <span class="cat-txt"><b>休息、放鬆、照顧自己</b><span>按摩、SPA、美容、溫泉、睡飽、發呆</span></span>
-        <span class="cat-box" aria-hidden="true"></span>
-      </button>
-      <div class="cat-body"><div><div class="cat-inner">
-        <div class="q" data-q="rest_sub" data-type="multi" style="margin:0;padding:0;border:0">
-          <p class="lbl">如果是這一類，哪些比較吸引妳？（可複選）</p>
-          <div class="chips">
-            <button type="button" class="chip" data-v="按摩"><span class="ck">✓ </span>按摩</button>
-            <button type="button" class="chip" data-v="SPA"><span class="ck">✓ </span>SPA</button>
-            <button type="button" class="chip" data-v="美容、做臉"><span class="ck">✓ </span>美容、做臉</button>
-            <button type="button" class="chip" data-v="美髮、美甲"><span class="ck">✓ </span>美髮、美甲</button>
-            <button type="button" class="chip" data-v="溫泉、泡湯"><span class="ck">✓ </span>溫泉、泡湯</button>
-            <button type="button" class="chip" data-v="睡飽、在房間耍廢"><span class="ck">✓ </span>睡飽、在房間耍廢</button>
-            <button type="button" class="chip" data-v="找間咖啡廳坐很久"><span class="ck">✓ </span>找間咖啡廳坐很久</button>
+      <section class="block shop-block" aria-label="Serena 可以逛到的女性向店家">
+        <div class="block-head">
+          <div>
+            <span class="block-kicker">SERENA'S SHOPPING · 女性向店家</span>
+            <h3>Serena 可以逛到的店家</h3>
+            <p>六本木之丘 West Walk 與東京中城的女裝、香氛與和風選物。</p>
           </div>
-          <input type="text" data-text="rest_other" placeholder="其他想放鬆的方式">
+          <div class="rail-nav"><button type="button" data-rail-prev aria-label="上一間">‹</button><button type="button" data-rail-next aria-label="下一間">›</button></div>
+          <div class="counter" data-shop-counter>1 / 9</div>
         </div>
-      </div></div></div>
-    </div>
+        <div class="chips" data-chips></div>
+        <div class="rail shop-rail" data-shop-rail>
+          <figure class="rail-card shop-card" data-cat="女裝"><div class="photo-wrap"><img src="images/a-shop-plage.jpg" alt="Plage 六本木ヒルズ店內" loading="lazy" /><span class="badge">女裝</span></div><figcaption><strong>Plage 六本木ヒルズ</strong><span class="note">West Walk 3F，柔和色調的大人系日常服</span></figcaption></figure>
+          <figure class="rail-card shop-card" data-cat="女裝"><div class="photo-wrap"><img src="images/a-shop-estnation.jpg" alt="ESTNATION 六本木ヒルズ店內" loading="lazy" /><span class="badge">女裝</span></div><figcaption><strong>ESTNATION 六本木</strong><span class="note">Hillside 1–2F，剪裁俐落的質感女裝大店</span></figcaption></figure>
+          <figure class="rail-card shop-card" data-cat="女裝"><div class="photo-wrap"><img src="images/a-shop-beams.jpg" alt="BEAMS 六本木ヒルズ店面" loading="lazy" /><span class="badge">女裝</span></div><figcaption><strong>BEAMS 六本木ヒルズ</strong><span class="note">West Walk 2–3F 旗艦店，女裝樓層選擇完整</span></figcaption></figure>
+          <figure class="rail-card shop-card" data-cat="女裝"><div class="photo-wrap"><img src="images/a-shop-ua.jpg" alt="UNITED ARROWS 六本木ヒルズ店入口" loading="lazy" /><span class="badge">女裝</span></div><figcaption><strong>UNITED ARROWS 六本木ヒルズ</strong><span class="note">West Walk 2–3F，大人系日系女裝選物</span></figcaption></figure>
+          <figure class="rail-card shop-card" data-cat="女裝"><div class="photo-wrap"><img src="images/a-shop-adore.jpg" alt="ADORE 六本木ヒルズ店面" loading="lazy" /><span class="badge">女裝</span></div><figcaption><strong>ADORE 六本木ヒルズ</strong><span class="note">West Walk 3F，線條乾淨的成熟女性服裝</span></figcaption></figure>
+          <figure class="rail-card shop-card" data-cat="女裝"><div class="photo-wrap"><img src="images/a-shop-ebure.jpg" alt="ebure 六本木ヒルズ店面" loading="lazy" /><span class="badge">女裝</span></div><figcaption><strong>ebure 六本木ヒルズ</strong><span class="note">West Walk 3F，柔和色調的成熟女性服裝</span></figcaption></figure>
+          <figure class="rail-card shop-card" data-cat="香氛美妝"><div class="photo-wrap"><img src="images/a-shop-aesop.jpg" alt="Aesop 東京中城形象照" loading="lazy" /><span class="badge">香氛美妝</span></div><figcaption><strong>Aesop 東京中城</strong><span class="note">木質調香氛與保養，適合慢慢試香</span></figcaption></figure>
+          <figure class="rail-card shop-card" data-cat="香氛美妝"><div class="photo-wrap"><img src="images/a-shop-uka.jpg" alt="uka 東京中城店內" loading="lazy" /><span class="badge">香氛美妝</span></div><figcaption><strong>uka 東京中城</strong><span class="note">美甲、護髮與香氛保養的白色空間</span></figcaption></figure>
+          <figure class="rail-card shop-card" data-cat="選物伴手禮"><div class="photo-wrap"><img src="images/a-shop-nakagawa.jpg" alt="中川政七商店 東京中城選物" loading="lazy" /><span class="badge">選物伴手禮</span></div><figcaption><strong>中川政七商店 東京中城</strong><span class="note">和風生活選物，適合挑質感小禮物</span></figcaption></figure>
+        </div>
+        <div class="shop-tools"><button type="button" class="text-btn" data-expand>展開全部</button></div>
+      </section>
 
-    <div class="cat" data-cat="food">
-      <button type="button" class="cat-head" aria-expanded="false" aria-pressed="false">
-        <span class="cat-ico" aria-hidden="true">🍰</span>
-        <span class="cat-txt"><b>吃東西</b><span>咖啡、下午茶、甜點、好好吃一頓、居酒屋、宵夜</span></span>
-        <span class="cat-box" aria-hidden="true"></span>
-      </button>
-      <div class="cat-body"><div><div class="cat-inner">
-        <div class="q" data-q="food_sub" data-type="multi" style="margin:0;padding:0;border:0">
-          <p class="lbl">如果是這一類，哪些比較吸引妳？（可複選）</p>
-          <div class="chips">
-            <button type="button" class="chip" data-v="咖啡廳"><span class="ck">✓ </span>咖啡廳</button>
-            <button type="button" class="chip" data-v="下午茶"><span class="ck">✓ </span>下午茶</button>
-            <button type="button" class="chip" data-v="甜點、甜品"><span class="ck">✓ </span>甜點、甜品</button>
-            <button type="button" class="chip" data-v="好好吃一頓正餐"><span class="ck">✓ </span>好好吃一頓正餐</button>
-            <button type="button" class="chip" data-v="精緻料理、值得訂位的餐廳"><span class="ck">✓ </span>精緻料理、值得訂位的餐廳</button>
-            <button type="button" class="chip" data-v="居酒屋、小酌"><span class="ck">✓ </span>居酒屋、小酌</button>
-            <button type="button" class="chip" data-v="宵夜"><span class="ck">✓ </span>宵夜</button>
-            <button type="button" class="chip" data-v="邊走邊吃的小吃"><span class="ck">✓ </span>邊走邊吃的小吃</button>
+      <section class="block">
+        <div class="timeline-head">
+          <span class="block-kicker">ITINERARY</span>
+          <h3>完整單日時間軸</h3>
+          <p class="meta">約 11:30 – 21:30・節奏輕鬆</p>
+        </div>
+        <div class="timeline">
+          <section class="stop">
+            <span class="dot"></span>
+            <div>
+              <div class="time-row"><span class="time">11:30 – 12:00</span><span class="tag">出發交通</span></div>
+              <h4>上野飯店出發 → 日比谷線直達六本木站</h4>
+              <p class="sum">接近中午再出門，日比谷線一路直達，1C 出口直接連通六本木之丘。</p>
+              <details class="more"><summary>查看細節與連結</summary>
+                <ul><li>仲御徒町約 22 分／上野約 27 分，完全免轉車。</li><li>抵達後走 1C 出口直接連通大廳，冬天不用吹冷風。</li></ul>
+              </details>
+            </div>
+          </section>
+          <section class="stop">
+            <span class="dot"></span>
+            <div>
+              <div class="time-row"><span class="time">12:00 – 13:15</span><span class="tag flex">彈性推薦（現場可依心情調整）</span><span class="rating">★ 4.3 · 1,473 則</span></div>
+              <h4>とんかつ 豚組食堂（六本木之丘 Metro Hat B2）</h4>
+              <p class="sum">出站就能開吃的人氣炸豬排，外酥內嫩，環境明亮舒適。</p>
+              <details class="more"><summary>查看細節與連結</summary>
+                <ul>
+                  <li>親子友善：提供兒童餐選項，份量與調味小孩接受度高。</li>
+                  <li>不接受事先訂位，12:00 左右抵達或稍錯峰至 12:30 入座最順。</li>
+                </ul>
+                <div class="links"><a href="https://www.roppongihills.com/gourmet_shops/0157.html" target="_blank" rel="noopener noreferrer">豚組食堂 官方頁面 ↗</a></div>
+              </details>
+            </div>
+          </section>
+          <section class="stop">
+            <span class="dot"></span>
+            <div>
+              <div class="time-row"><span class="time">13:30 – 15:15</span><span class="tag">全家主軸特展</span></div>
+              <h4>森大樓 53F｜森美術館「森万里子：燦燦」特展</h4>
+              <p class="sum">光影與空間感很強的大型個展，亮點《Wave UFO》可以坐進艙內體驗。</p>
+              <details class="more"><summary>查看細節與連結</summary>
+                <ul>
+                  <li>開放時間：10:00 – 22:00（中學生以下免費入場）。</li>
+                  <li>《Wave UFO》限 6 歲以上，現場免費登記時段為 11:00–14:00 及 15:00–18:00。</li>
+                </ul>
+                <div class="links"><a href="https://www.mori.art.museum/jp/exhibitions/marikomori/index.html" target="_blank" rel="noopener noreferrer">森美術館特展官網 ↗</a></div>
+              </details>
+            </div>
+          </section>
+          <section class="stop">
+            <span class="dot"></span>
+            <div>
+              <div class="time-row"><span class="time">15:15 – 17:30</span><span class="tag">分頭黃金時段 · 1.5–2 小時</span><span class="tag">同一棟室內好會合</span></div>
+              <h4>Serena 獨處買衣服 × John 與 SINGYUE 看小王子特展</h4>
+              <p class="sum">同一棟建築群分頭行動，時間到再約森大樓下層或餐廳門口會合。</p>
+              <div class="split">
+                <div class="split-pane serena">
+                  <span class="split-label">Serena 獨處逛街</span>
+                  <h5>六本木之丘 West Walk 女裝旗艦群</h5>
+                  <p>Plage、ADORE、ESTNATION、BEAMS、UNITED ARROWS 與 ebure，皆營業至 20:00。想看香氛可步行約 10 分鐘到東京中城的 Aesop、uka 與中川政七商店。</p>
+                  <details class="more"><summary>查看細節與連結</summary>
+                    <div class="links">
+                      <a href="https://www.beams.co.jp/shop/rph/" target="_blank" rel="noopener noreferrer">BEAMS 六本木 ↗</a>
+                      <a href="https://www.roppongihills.com/gourmet_shops/0246.html" target="_blank" rel="noopener noreferrer">UNITED ARROWS ↗</a>
+                      <a href="https://www.roppongihills.com/shops_restaurants/shops/00315.html" target="_blank" rel="noopener noreferrer">Plage ↗</a>
+                      <a href="https://www.tokyo-midtown.com/jp/shops/" target="_blank" rel="noopener noreferrer">東京中城商店 ↗</a>
+                    </div>
+                  </details>
+                </div>
+                <div class="split-pane john">
+                  <span class="split-label">John ＋ SINGYUE</span>
+                  <h5>森大樓 52F｜東京 City View「小王子特展」</h5>
+                  <p>從 53 樓下到 52 樓不用出門，一邊看高空景色，一邊逛《小王子》主題展。</p>
+                  <details class="more"><summary>查看細節與連結</summary>
+                    <ul>
+                      <li>平日適用 1 位大人可免費帶最多 2 位 4 歲～中學生入場（優惠至 2/12）。</li>
+                      <li>結束後可下樓逛館內書店或咖啡廳等 Serena 會合。</li>
+                    </ul>
+                    <div class="links"><a href="https://news.dellows.jp/1675251/" target="_blank" rel="noopener noreferrer">小王子特展情報 ↗</a></div>
+                  </details>
+                </div>
+              </div>
+            </div>
+          </section>
+          <section class="stop">
+            <span class="dot"></span>
+            <div>
+              <div class="time-row"><span class="time">18:00 – 19:45</span><span class="tag flex">彈性推薦（現場可依心情調整）</span><span class="rating">★ 4.3 · 463 則</span></div>
+              <h4>37 Steakhouse &amp; Bar（六本木けやき坂 2F）</h4>
+              <p class="sum">座位寬敞的經典美式牛排館，適合一家三口慢慢吃、分享熟成牛排。</p>
+              <details class="more"><summary>查看細節與連結</summary>
+                <ul>
+                  <li>營業 17:00 – 23:00。</li>
+                  <li>備案：鉄板焼 けやき坂（Grand Hyatt Tokyo 4F，Google 4.3★／374 則），建議提前訂位。</li>
+                </ul>
+              </details>
+            </div>
+          </section>
+          <section class="stop">
+            <span class="dot"></span>
+            <div>
+              <div class="time-row"><span class="time">20:00 – 21:30</span><span class="tag">晚餐後慢慢逛</span></div>
+              <h4>六本木蔦屋書店 或 52F 東京 City View 夜景</h4>
+              <p class="sum">服飾店 20:00 打烊後，可逛開到 23:00 的蔦屋書店，或回 52 樓看夜景。</p>
+              <details class="more"><summary>查看細節與連結</summary>
+                <ul><li>東京 City View 夜景開到 22:00，之後搭日比谷線一條線回上野飯店。</li></ul>
+                <div class="links"><a href="https://store.tsite.jp/roppongi/access/" target="_blank" rel="noopener noreferrer">六本木蔦屋書店 ↗</a></div>
+              </details>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section class="honest">
+        <h3>方案 A 優缺點老實說</h3>
+        <div class="honest-row pro"><strong>✔ 最大亮點</strong><p>免轉車、全室內不怕冷、展覽有互動亮點，Serena 與 John／SINGYUE 同一棟分頭最好會合，晚餐後還有夜景與蔦屋書店。</p></div>
+        <div class="honest-row con"><strong>△ 誠實提醒</strong><p>若還想延伸去東京中城，需要走約 10 分鐘地面道路；當天太冷的話，留在 West Walk 內逛也已相當足夠。</p></div>
+      </section>
+    </article>
+
+    <article id="plan-b" class="plan-panel" role="tabpanel">
+      <div class="hero">
+        <img src="images/b-hero-omotesando.jpg" alt="表參道之丘外觀與林蔭大道" />
+        <div class="hero-copy">
+          <span class="kicker">買衣服最強・選物與美妝首選</span>
+          <h2>方案 B｜表參道・南青山風格選物與設計日</h2>
+          <p>銀座線直達表參道，老店炸豬排開場、特色美術館巡禮，加上女裝與美妝密度最高的獨處購物。</p>
+        </div>
+      </div>
+      <div class="stats" aria-label="方案重點">
+        <div class="stat"><span>車程</span><strong>26 分</strong></div>
+        <div class="stat"><span>轉車</span><strong>0 次</strong></div>
+        <div class="stat"><span>室內</span><strong>約 75%</strong></div>
+        <div class="stat"><span>買衣</span><strong>★★★★★</strong></div>
+      </div>
+
+      <section class="block" aria-label="表參道・南青山的氛圍與藝文">
+        <div class="block-head">
+          <div>
+            <span class="block-kicker">SERENA'S VIEW · 氛圍</span>
+            <h3>表參道・南青山的氛圍與藝文</h3>
+            <p>左右滑動看畫報，點照片可放大。</p>
           </div>
-          <input type="text" data-text="food_cat_other" placeholder="其他想吃的">
+          <div class="rail-nav"><button type="button" data-rail-prev aria-label="上一張">‹</button><button type="button" data-rail-next aria-label="下一張">›</button></div>
+          <div class="counter" data-counter>1 / 5</div>
         </div>
-      </div></div></div>
-    </div>
+        <div class="rail atmo-rail" data-rail>
+          <figure class="rail-card"><img src="images/b-atmo-avenue.jpg" alt="表參道林蔭道與沿街店面" loading="lazy" /><figcaption><strong>表參道林蔭大道</strong><span class="note">櫸木與玻璃店面交織的時尚街區</span></figcaption></figure>
+          <figure class="rail-card"><img src="images/b-atmo-spiral.jpg" alt="表參道之丘挑高中庭與階梯" loading="lazy" /><figcaption><strong>表參道之丘・螺旋中庭</strong><span class="note">安藤忠雄設計的坡道與天光中庭</span></figcaption></figure>
+          <figure class="rail-card"><img src="images/b-atmo-watari.jpg" alt="Watari-um 美術館外觀" loading="lazy" /><figcaption><strong>Watari-um 美術館</strong><span class="note">紫白條紋外牆的當代美術館，當期為建築展</span></figcaption></figure>
+          <figure class="rail-card"><img src="images/b-atmo-aoyama-street.jpg" alt="南青山沿街精品與選物店" loading="lazy" /><figcaption><strong>南青山精品巷弄</strong><span class="note">巷弄間的獨立店面，步調比較安靜</span></figcaption></figure>
+          <figure class="rail-card"><img src="images/b-atmo-okamoto.jpg" alt="岡本太郎紀念館工作室內部" loading="lazy" /><figcaption><strong>岡本太郎紀念館</strong><span class="note">工作室裡的雕塑與畫作，南青山的藝文停留點</span></figcaption></figure>
+        </div>
+      </section>
 
-    <div class="cat" data-cat="art">
-      <button type="button" class="cat-head" aria-expanded="false" aria-pressed="false">
-        <span class="cat-ico" aria-hidden="true">🖼️</span>
-        <span class="cat-txt"><b>藝文、展覽、文化</b><span>美術館、特展、書店、音樂、建築、表演、手作</span></span>
-        <span class="cat-box" aria-hidden="true"></span>
-      </button>
-      <div class="cat-body"><div><div class="cat-inner">
-        <div class="q" data-q="art_sub" data-type="multi" style="margin:0;padding:0;border:0">
-          <p class="lbl">如果是這一類，哪些比較吸引妳？（可複選）</p>
-          <div class="chips">
-            <button type="button" class="chip" data-v="美術館、博物館"><span class="ck">✓ </span>美術館、博物館</button>
-            <button type="button" class="chip" data-v="期間限定特展"><span class="ck">✓ </span>期間限定特展</button>
-            <button type="button" class="chip" data-v="書店"><span class="ck">✓ </span>書店</button>
-            <button type="button" class="chip" data-v="黑膠、音樂"><span class="ck">✓ </span>黑膠、音樂</button>
-            <button type="button" class="chip" data-v="建築、特色空間"><span class="ck">✓ </span>建築、特色空間</button>
-            <button type="button" class="chip" data-v="劇場、表演"><span class="ck">✓ </span>劇場、表演</button>
-            <button type="button" class="chip" data-v="手作體驗、工作坊"><span class="ck">✓ </span>手作體驗、工作坊</button>
+      <section class="block shop-block" aria-label="Serena 可以逛到的女性向店家">
+        <div class="block-head">
+          <div>
+            <span class="block-kicker">SERENA'S SHOPPING · 女性向店家</span>
+            <h3>Serena 可以逛到的店家</h3>
+            <p>表參道之丘的日系女裝與美妝，加上 Cosme Kitchen 與 SHIRO。</p>
           </div>
-          <input type="text" data-text="art_other" placeholder="其他藝文類的興趣">
+          <div class="rail-nav"><button type="button" data-rail-prev aria-label="上一間">‹</button><button type="button" data-rail-next aria-label="下一間">›</button></div>
+          <div class="counter" data-shop-counter>1 / 9</div>
         </div>
-      </div></div></div>
-    </div>
+        <div class="chips" data-chips></div>
+        <div class="rail shop-rail" data-shop-rail>
+          <figure class="rail-card shop-card" data-cat="女裝"><div class="photo-wrap"><img src="images/b-shop-clane.jpg" alt="CLANE 表參道ヒルズ店面" loading="lazy" /><span class="badge">女裝</span></div><figcaption><strong>CLANE 表參道ヒルズ</strong><span class="note">本館 B1F，松本惠奈主理的人氣日系女裝</span></figcaption></figure>
+          <figure class="rail-card shop-card" data-cat="女裝"><div class="photo-wrap"><img src="images/b-shop-fray.jpg" alt="FRAY I.D 表參道ヒルズ店內" loading="lazy" /><span class="badge">女裝</span></div><figcaption><strong>FRAY I.D 表參道ヒルズ</strong><span class="note">本館 B1F，都會感的優雅女裝</span></figcaption></figure>
+          <figure class="rail-card shop-card" data-cat="女裝"><div class="photo-wrap"><img src="images/b-shop-celford.jpg" alt="CELFORD 表參道ヒルズ店內" loading="lazy" /><span class="badge">女裝</span></div><figcaption><strong>CELFORD 表參道ヒルズ</strong><span class="note">本館 B1F，精緻洋裝與輕正式穿搭</span></figcaption></figure>
+          <figure class="rail-card shop-card" data-cat="女裝"><div class="photo-wrap"><img src="images/b-shop-miesrohe.jpg" alt="MIESROHE 表參道ヒルズ店內" loading="lazy" /><span class="badge">女裝</span></div><figcaption><strong>MIESROHE 表參道ヒルズ</strong><span class="note">本館 B1F，大人感的簡約女裝</span></figcaption></figure>
+          <figure class="rail-card shop-card" data-cat="女裝"><div class="photo-wrap"><img src="images/b-shop-emmi.jpg" alt="emmi 表參道ヒルズ店內" loading="lazy" /><span class="badge">女裝</span></div><figcaption><strong>emmi 表參道ヒルズ</strong><span class="note">本館 B2F，簡約休閒的大人系女裝</span></figcaption></figure>
+          <figure class="rail-card shop-card" data-cat="女裝"><div class="photo-wrap"><img src="images/b-shop-edition.jpg" alt="EDITION 表參道ヒルズ店內" loading="lazy" /><span class="badge">女裝</span></div><figcaption><strong>EDITION 表參道ヒルズ</strong><span class="note">本館 2F，TOMORROWLAND 的質感女裝選物</span></figcaption></figure>
+          <figure class="rail-card shop-card" data-cat="香氛美妝"><div class="photo-wrap"><img src="images/b-shop-cosme.jpg" alt="Cosme Kitchen OMOTESANDO 店面" loading="lazy" /><span class="badge">香氛美妝</span></div><figcaption><strong>Cosme Kitchen 表參道</strong><span class="note">南青山 3 丁目，表參道站步行約 1 分鐘的有機美妝</span></figcaption></figure>
+          <figure class="rail-card shop-card" data-cat="香氛美妝"><div class="photo-wrap"><img src="images/b-shop-shiro.jpg" alt="SHIRO 表參道本店室內" loading="lazy" /><span class="badge">香氛美妝</span></div><figcaption><strong>SHIRO 表參道本店</strong><span class="note">神宮前 5 丁目，人氣香氛與保養的表參道本店</span></figcaption></figure>
+          <figure class="rail-card shop-card" data-cat="香氛美妝"><div class="photo-wrap"><img src="images/b-shop-dior.jpg" alt="House of Dior Beauty 表參道ヒルズ" loading="lazy" /><span class="badge">香氛美妝</span></div><figcaption><strong>Dior Beauty 表參道ヒルズ</strong><span class="note">本館 1F，彩妝與香氛專櫃</span></figcaption></figure>
+        </div>
+        <div class="shop-tools"><button type="button" class="text-btn" data-expand>展開全部</button></div>
+      </section>
 
-    <div class="cat" data-cat="walk">
-      <button type="button" class="cat-head" aria-expanded="false" aria-pressed="false">
-        <span class="cat-ico" aria-hidden="true">🚶‍♀️</span>
-        <span class="cat-txt"><b>散步、街區、風景</b><span>喜歡的街區、庭園、神社、水岸、拍照</span></span>
-        <span class="cat-box" aria-hidden="true"></span>
-      </button>
-      <div class="cat-body"><div><div class="cat-inner">
-        <div class="q" data-q="walk_sub" data-type="multi" style="margin:0;padding:0;border:0">
-          <p class="lbl">如果是這一類，哪些比較吸引妳？（可複選）</p>
-          <div class="chips">
-            <button type="button" class="chip" data-v="有特色的街區散步"><span class="ck">✓ </span>有特色的街區散步</button>
-            <button type="button" class="chip" data-v="庭園、公園"><span class="ck">✓ </span>庭園、公園</button>
-            <button type="button" class="chip" data-v="神社、寺院"><span class="ck">✓ </span>神社、寺院</button>
-            <button type="button" class="chip" data-v="水岸、河邊"><span class="ck">✓ </span>水岸、河邊</button>
-            <button type="button" class="chip" data-v="拍照、看風景"><span class="ck">✓ </span>拍照、看風景</button>
-            <button type="button" class="chip" data-v="老街、有味道的巷弄"><span class="ck">✓ </span>老街、有味道的巷弄</button>
+      <section class="block">
+        <div class="timeline-head">
+          <span class="block-kicker">ITINERARY</span>
+          <h3>完整單日時間軸</h3>
+          <p class="meta">約 11:30 – 20:30・時尚選物導向</p>
+        </div>
+        <div class="timeline">
+          <section class="stop">
+            <span class="dot"></span>
+            <div>
+              <div class="time-row"><span class="time">11:30 – 12:00</span><span class="tag">出發交通</span></div>
+              <h4>上野飯店出發 → 銀座線直達表參道站</h4>
+              <p class="sum">銀座線直達約 26 分鐘，免轉車。A2 出口步行 3 分鐘到午餐老店。</p>
+            </div>
+          </section>
+          <section class="stop">
+            <span class="dot"></span>
+            <div>
+              <div class="time-row"><span class="time">12:00 – 13:15</span><span class="tag flex">彈性推薦（現場可依心情調整）</span><span class="rating">★ 4.4 · 5,355 則</span></div>
+              <h4>とんかつ まい泉 青山本店</h4>
+              <p class="sum">昭和老錢湯改建的炸豬排本店，肉質軟嫩，對小孩和大人都友善。</p>
+              <details class="more"><summary>查看細節與連結</summary>
+                <ul><li>營業時間：11:00 – 22:00，位置就在表參道站 A2 出口走 3 分鐘。</li></ul>
+                <div class="links"><a href="https://mai-sen.com/shop/shop-9960/" target="_blank" rel="noopener noreferrer">まい泉 青山本店官網 ↗</a></div>
+              </details>
+            </div>
+          </section>
+          <section class="stop">
+            <span class="dot"></span>
+            <div>
+              <div class="time-row"><span class="time">13:30 – 15:00</span><span class="tag">全家藝文二選一</span></div>
+              <h4>Watari-um 美術館「王澍＋陸文宇 建築展」或 岡本太郎紀念館</h4>
+              <p class="sum">兩間都是規模剛好的南青山小館，喜歡建築美學選 Watari-um，想看雕塑畫室選岡本太郎紀念館。</p>
+              <details class="more"><summary>查看細節與連結</summary>
+                <ul>
+                  <li>Watari-um 美術館：11:00 – 19:00，成人 ¥1,500／小中學生 ¥500。</li>
+                  <li>岡本太郎紀念館：10:00 – 18:00，中學生以下免費入場。</li>
+                </ul>
+                <div class="links">
+                  <a href="http://www.watarium.co.jp/jp/exhibition/" target="_blank" rel="noopener noreferrer">Watari-um 建築展 ↗</a>
+                  <a href="https://taro-okamoto.or.jp/access/" target="_blank" rel="noopener noreferrer">岡本太郎紀念館 ↗</a>
+                </div>
+              </details>
+            </div>
+          </section>
+          <section class="stop">
+            <span class="dot"></span>
+            <div>
+              <div class="time-row"><span class="time">15:00 – 17:00</span><span class="tag">分頭黃金時段 · 2 小時</span></div>
+              <h4>Serena 獨處買衣服 × John 與 SINGYUE 玩機器人</h4>
+              <p class="sum">三個方案中買衣服選擇最密的一段，John 與 SINGYUE 同時去 TEPIA。</p>
+              <div class="split">
+                <div class="split-pane serena">
+                  <span class="split-label">Serena 獨處逛街</span>
+                  <h5>表參道之丘＋Cosme Kitchen＋青山選物街</h5>
+                  <p>表參道之丘集結 EDITION、CLANE、FRAY I.D、CELFORD、emmi 與 Dior 等美妝專櫃，開到 20:00。站旁 1 分鐘是 Cosme Kitchen。</p>
+                  <details class="more"><summary>查看細節與連結</summary>
+                    <div class="links"><a href="https://www.omotesandohills.com/shops_restaurants/shops/" target="_blank" rel="noopener noreferrer">表參道之丘商店一覽 ↗</a></div>
+                  </details>
+                </div>
+                <div class="split-pane john">
+                  <span class="split-label">John ＋ SINGYUE</span>
+                  <h5>TEPIA 先端技術館（15:00 – 17:00 場次）</h5>
+                  <p>免費入場的未來科技體驗館，有機器人與簡易程式互動，SINGYUE 可以自己選展區操作。</p>
+                  <details class="more"><summary>查看細節與連結</summary>
+                    <ul>
+                      <li>採換場制，需提前 1 個月線上免費預約。</li>
+                      <li>從表參道步行約 12 分鐘，或搭銀座線一站到外苑前再走。</li>
+                    </ul>
+                    <div class="links"><a href="https://tepia.jp/exhibition/personal" target="_blank" rel="noopener noreferrer">TEPIA 線上預約 ↗</a></div>
+                  </details>
+                </div>
+              </div>
+            </div>
+          </section>
+          <section class="stop">
+            <span class="dot"></span>
+            <div>
+              <div class="time-row"><span class="time">17:30 – 19:30</span><span class="tag flex">彈性推薦（現場可依心情調整）</span><span class="rating">★ 4.6 · 2,972 則</span></div>
+              <h4>Barbacoa 青山本店（正宗巴西窯烤）</h4>
+              <p class="sum">現切炭烤牛肉由桌邊送到盤中，還有沙拉吧與烤鳳梨。</p>
+              <details class="more"><summary>查看細節與連結</summary>
+                <ul>
+                  <li>週五 17:00 – 22:00。</li>
+                  <li>備案：Cafe Landtmann 青山（Google 4.2★／606 則），想吃清爽西餐與甜點可選這家。</li>
+                </ul>
+              </details>
+            </div>
+          </section>
+          <section class="stop">
+            <span class="dot"></span>
+            <div>
+              <div class="time-row"><span class="time">19:30 – 20:30</span><span class="tag">晚餐後散步</span></div>
+              <h4>表參道冬夜街景散步或咖啡廳小坐</h4>
+              <p class="sum">沿著林蔭大道慢慢走回地鐵站，或在車站附近小坐，再搭銀座線回上野飯店。</p>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section class="honest">
+        <h3>方案 B 優缺點老實說</h3>
+        <div class="honest-row pro"><strong>✔ 最大亮點</strong><p>買衣服與美妝的選擇密度最高，まい泉與 Barbacoa 兩餐評價都很高，SINGYUE 也會喜歡 TEPIA 的機器人體驗。</p></div>
+        <div class="honest-row con"><strong>△ 誠實提醒</strong><p>去 TEPIA 需要步行約 12 分鐘，不像六本木在同一棟就能會合；表參道商店多在 20:00 打烊，晚餐後能逛的室內點比較少。</p></div>
+      </section>
+    </article>
+
+    <article id="plan-c" class="plan-panel" role="tabpanel">
+      <div class="hero">
+        <img src="images/c-hero-azabudai.jpg" alt="麻布台之丘最新現代建築群與廣場" />
+        <div class="hero-copy">
+          <span class="kicker">東京最新地標・同一區最好會合</span>
+          <h2>方案 C｜麻布台之丘美食與悠閒建築日</h2>
+          <p>日比谷線直通地下出入口，環境最新最舒適，主打 Pizza 4P's Tokyo 與零奔波的同區動線。</p>
+        </div>
+      </div>
+      <div class="stats" aria-label="方案重點">
+        <div class="stat"><span>車程</span><strong>22–23 分</strong></div>
+        <div class="stat"><span>轉車</span><strong>0 次</strong></div>
+        <div class="stat"><span>室內</span><strong>約 95%</strong></div>
+        <div class="stat"><span>買衣</span><strong>★★★☆☆</strong></div>
+      </div>
+
+      <section class="block" aria-label="麻布台之丘的氛圍與藝文">
+        <div class="block-head">
+          <div>
+            <span class="block-kicker">SERENA'S VIEW · 氛圍</span>
+            <h3>麻布台之丘的氛圍與藝文</h3>
+            <p>左右滑動看畫報，點照片可放大。</p>
           </div>
-          <input type="text" data-text="walk_other" placeholder="其他想走走的地方">
+          <div class="rail-nav"><button type="button" data-rail-prev aria-label="上一張">‹</button><button type="button" data-rail-next aria-label="下一張">›</button></div>
+          <div class="counter" data-counter>1 / 5</div>
         </div>
-      </div></div></div>
-    </div>
+        <div class="rail atmo-rail" data-rail>
+          <figure class="rail-card"><img src="images/c-atmo-heatherwick.jpg" alt="麻布台之丘 Heatherwick 曲線建築與綠意" loading="lazy" /><figcaption><strong>Heatherwick 曲線建築</strong><span class="note">層疊綠意與弧形立面的東京新街區</span></figcaption></figure>
+          <figure class="rail-card"><img src="images/c-atmo-interior.jpg" alt="麻布台之丘室內挑高空間與手扶梯" loading="lazy" /><figcaption><strong>館內自然光廊道</strong><span class="note">明亮寬敞的室內動線，冬天逛起來很舒服</span></figcaption></figure>
+          <figure class="rail-card"><img src="images/c-atmo-tower.jpg" alt="麻布台之丘街景與建築" loading="lazy" /><figcaption><strong>中央廣場周邊街景</strong><span class="note">低層綠意建築與周邊街區的開闊視角</span></figcaption></figure>
+          <figure class="rail-card"><img src="images/c-atmo-gallery.jpg" alt="麻布台之丘 Gallery 舞台裏入口" loading="lazy" /><figcaption><strong>Gallery 舞台裏</strong><span class="note">木質格柵與白色展牆的藝文空間</span></figcaption></figure>
+          <figure class="rail-card"><img src="images/c-atmo-books.jpg" alt="麻布台之丘 大垣書店" loading="lazy" /><figcaption><strong>大垣書店</strong><span class="note">書店、咖啡與選物並陳的室內空間</span></figcaption></figure>
+        </div>
+      </section>
 
-    <div class="cat" data-cat="shop">
-      <button type="button" class="cat-head" aria-expanded="false" aria-pressed="false">
-        <span class="cat-ico" aria-hidden="true">🛍️</span>
-        <span class="cat-txt"><b>逛逛、選物</b><span>選物店、服飾、生活雜貨、香氛、美妝、伴手禮</span></span>
-        <span class="cat-box" aria-hidden="true"></span>
-      </button>
-      <div class="cat-body"><div><div class="cat-inner">
-        <div class="q" data-q="shop_sub" data-type="multi" style="margin:0;padding:0;border:0">
-          <p class="lbl">如果是這一類，哪些比較吸引妳？（可複選）</p>
-          <div class="chips">
-            <button type="button" class="chip" data-v="選物店"><span class="ck">✓ </span>選物店</button>
-            <button type="button" class="chip" data-v="服飾、配件"><span class="ck">✓ </span>服飾、配件</button>
-            <button type="button" class="chip" data-v="生活雜貨、居家用品"><span class="ck">✓ </span>生活雜貨、居家用品</button>
-            <button type="button" class="chip" data-v="文具、紙品"><span class="ck">✓ </span>文具、紙品</button>
-            <button type="button" class="chip" data-v="香氛"><span class="ck">✓ </span>香氛</button>
-            <button type="button" class="chip" data-v="美妝、保養"><span class="ck">✓ </span>美妝、保養</button>
-            <button type="button" class="chip" data-v="藥妝、伴手禮"><span class="ck">✓ </span>藥妝、伴手禮</button>
-            <button type="button" class="chip" data-v="百貨、大型商場"><span class="ck">✓ </span>百貨、大型商場</button>
-            <button type="button" class="chip" data-v="古著、二手"><span class="ck">✓ </span>古著、二手</button>
+      <section class="block shop-block" aria-label="Serena 可以逛到的女性向店家">
+        <div class="block-head">
+          <div>
+            <span class="block-kicker">SERENA'S SHOPPING · 女性向店家</span>
+            <h3>Serena 可以逛到的店家</h3>
+            <p>Tower Plaza 的大人系女裝與飾品，以及 Buly、ÉCHIRÉ、鈴懸。</p>
           </div>
-          <input type="text" data-text="shop_other" placeholder="其他想逛的">
+          <div class="rail-nav"><button type="button" data-rail-prev aria-label="上一間">‹</button><button type="button" data-rail-next aria-label="下一間">›</button></div>
+          <div class="counter" data-shop-counter>1 / 9</div>
         </div>
-      </div></div></div>
-    </div>
-
-    <div class="cat" data-cat="family">
-      <button type="button" class="cat-head" aria-expanded="false" aria-pressed="false">
-        <span class="cat-ico" aria-hidden="true">👨‍👩‍👦</span>
-        <span class="cat-txt"><b>全家一起的新鮮體驗</b><span>三個人都能玩得開心、以前沒去過的地方</span></span>
-        <span class="cat-box" aria-hidden="true"></span>
-      </button>
-      <div class="cat-body"><div><div class="cat-inner">
-        <div class="q" data-q="family_sub" data-type="multi" style="margin:0;padding:0;border:0">
-          <p class="lbl">如果是這一類，哪些比較吸引妳？（可複選）</p>
-          <div class="chips">
-            <button type="button" class="chip" data-v="小孩也能自己選區域的大型室內場館"><span class="ck">✓ </span>小孩也能自己選區域的大型室內場館</button>
-            <button type="button" class="chip" data-v="一起做的體驗或課程"><span class="ck">✓ </span>一起做的體驗或課程</button>
-            <button type="button" class="chip" data-v="親子都能逛的展覽或設施"><span class="ck">✓ </span>親子都能逛的展覽或設施</button>
-            <button type="button" class="chip" data-v="季節限定的活動或市集"><span class="ck">✓ </span>季節限定的活動或市集</button>
-            <button type="button" class="chip" data-v="動物、自然相關"><span class="ck">✓ </span>動物、自然相關</button>
-          </div>
-          <input type="text" data-text="family_other" placeholder="其他全家一起的點子">
+        <div class="chips" data-chips></div>
+        <div class="rail shop-rail" data-shop-rail>
+          <figure class="rail-card shop-card" data-cat="女裝"><div class="photo-wrap"><img src="images/c-shop-ua.jpg" alt="UNITED ARROWS Women's Store 麻布台之丘" loading="lazy" /><span class="badge">女裝</span></div><figcaption><strong>UNITED ARROWS Women's Store</strong><span class="note">Tower Plaza 2F，專為女性打造的門市</span></figcaption></figure>
+          <figure class="rail-card shop-card" data-cat="女裝"><div class="photo-wrap"><img src="images/c-shop-parigot.jpg" alt="Le Grand Closet de Parigot 麻布台店內" loading="lazy" /><span class="badge">女裝</span></div><figcaption><strong>Le Grand Closet de Parigot</strong><span class="note">Tower Plaza 2F，CFCL、Mame Kurogouchi 等大人系選物</span></figcaption></figure>
+          <figure class="rail-card shop-card" data-cat="女裝"><div class="photo-wrap"><img src="images/c-shop-theory.jpg" alt="Theory 麻布台之丘店內" loading="lazy" /><span class="badge">女裝</span></div><figcaption><strong>Theory 麻布台之丘</strong><span class="note">Tower Plaza 2F，俐落好搭的都會女裝</span></figcaption></figure>
+          <figure class="rail-card shop-card" data-cat="女裝"><div class="photo-wrap"><img src="images/c-shop-lephil.jpg" alt="Le Phil 麻布台之丘形象照" loading="lazy" /><span class="badge">女裝</span></div><figcaption><strong>Le Phil 麻布台之丘</strong><span class="note">Tower Plaza 2F，柔和色調的女性時裝</span></figcaption></figure>
+          <figure class="rail-card shop-card" data-cat="選物伴手禮"><div class="photo-wrap"><img src="images/c-shop-hirotaka.jpg" alt="Maison Hirotaka 麻布台之丘珠寶" loading="lazy" /><span class="badge">飾品配件</span></div><figcaption><strong>Maison Hirotaka 麻布台之丘</strong><span class="note">Tower Plaza 2F，精緻珠寶與日常飾品</span></figcaption></figure>
+          <figure class="rail-card shop-card" data-cat="香氛美妝"><div class="photo-wrap"><img src="images/c-shop-buly.jpg" alt="Officine Universelle Buly 麻布台之丘" loading="lazy" /><span class="badge">香氛美妝</span></div><figcaption><strong>Officine Universelle Buly</strong><span class="note">Garden Plaza C 1F，復古包裝的香氛與保養</span></figcaption></figure>
+          <figure class="rail-card shop-card" data-cat="選物伴手禮"><div class="photo-wrap"><img src="images/c-shop-echire.jpg" alt="ÉCHIRÉ 麻布台之丘奶油甜點" loading="lazy" /><span class="badge">伴手禮</span></div><figcaption><strong>ÉCHIRÉ 艾許奶油</strong><span class="note">奶油甜點與可頌，適合帶回去的法式伴手禮</span></figcaption></figure>
+          <figure class="rail-card shop-card" data-cat="選物伴手禮"><div class="photo-wrap"><img src="images/c-shop-suzukake.jpg" alt="鈴懸 麻布台之丘和菓子" loading="lazy" /><span class="badge">伴手禮</span></div><figcaption><strong>鈴懸</strong><span class="note">博多百年和菓子，精緻好送的和風甜點</span></figcaption></figure>
+          <figure class="rail-card shop-card" data-cat="選物伴手禮"><div class="photo-wrap"><img src="images/c-shop-arabica.jpg" alt="% Arabica 麻布台之丘店內" loading="lazy" /><span class="badge">伴手禮</span></div><figcaption><strong>% Arabica 麻布台</strong><span class="note">白色圓弧吧台，咖啡豆也能當小伴手禮</span></figcaption></figure>
         </div>
-      </div></div></div>
-    </div>
+        <div class="shop-tools"><button type="button" class="text-btn" data-expand>展開全部</button></div>
+      </section>
 
-    <div class="cat" data-cat="other">
-      <button type="button" class="cat-head" aria-expanded="false" aria-pressed="false">
-        <span class="cat-ico" aria-hidden="true">✏️</span>
-        <span class="cat-txt"><b>其他，或以上都不是</b><span>任何沒列到的想法</span></span>
-        <span class="cat-box" aria-hidden="true"></span>
-      </button>
-      <div class="cat-body"><div><div class="cat-inner">
-        <p class="lbl">寫下妳想到的任何事</p>
-        <input type="text" data-text="cat_other" placeholder="例如：想去看電影、想搭船…">
-      </div></div></div>
-    </div>
+      <section class="block">
+        <div class="timeline-head">
+          <span class="block-kicker">ITINERARY</span>
+          <h3>完整單日時間軸</h3>
+          <p class="meta">約 11:30 – 20:30・最新空間慢節奏</p>
+        </div>
+        <div class="timeline">
+          <section class="stop">
+            <span class="dot"></span>
+            <div>
+              <div class="time-row"><span class="time">11:30 – 12:00</span><span class="tag">出發交通</span></div>
+              <h4>上野飯店出發 → 日比谷線直達神谷町站</h4>
+              <p class="sum">日比谷線直達神谷町約 22–23 分鐘，5 號出口地下連通道直接進入麻布台之丘。</p>
+            </div>
+          </section>
+          <section class="stop">
+            <span class="dot"></span>
+            <div>
+              <div class="time-row"><span class="time">12:00 – 13:30</span><span class="tag flex">彈性推薦（現場可依心情調整）</span><span class="rating">★ 4.8 · 2,587 則</span></div>
+              <h4>Pizza 4P's Tokyo（Garden Plaza D 1F）</h4>
+              <p class="sum">手工起司窯烤披薩名店，空間美、氣氛放鬆，也很符合 SINGYUE 的口味。</p>
+              <details class="more"><summary>查看細節與連結</summary>
+                <ul>
+                  <li>午餐時段：11:00 – 15:00，強烈建議提前線上訂位。</li>
+                  <li>備案：RACINES（Tower Plaza 3F，Google 4.2★／185 則）。若 Pizza 4P's 改訂晚餐，午餐可吃這家。</li>
+                </ul>
+                <div class="links"><a href="https://autoreserve.com/ja/restaurants/xVJd4mxabikqv612XmpQ" target="_blank" rel="noopener noreferrer">Pizza 4P's 訂位資訊 ↗</a></div>
+              </details>
+            </div>
+          </section>
+          <section class="stop">
+            <span class="dot"></span>
+            <div>
+              <div class="time-row"><span class="time">13:45 – 15:15</span><span class="tag">全家活動</span></div>
+              <h4>麻布台之丘 Gallery｜「小老鼠的背心」繪本互動展</h4>
+              <p class="sum">以經典繪本為主題的冬季特展，展場色調溫馨，可輕鬆逛展拍照。</p>
+              <details class="more"><summary>查看細節與連結</summary>
+                <ul>
+                  <li>時間與票價：10:00 – 18:00，大人 ¥2,100／小孩 ¥800。</li>
+                  <li>展覽主題偏可愛童書風，對 8 歲的 SINGYUE 來說可能稍微偏幼齡。</li>
+                </ul>
+                <div class="links"><a href="https://www.azabudai-hills.com/azabudaihillsgallery/exhibition.html" target="_blank" rel="noopener noreferrer">麻布台 Gallery 展覽官網 ↗</a></div>
+              </details>
+            </div>
+          </section>
+          <section class="stop">
+            <span class="dot"></span>
+            <div>
+              <div class="time-row"><span class="time">15:15 – 17:15</span><span class="tag">分頭黃金時段 · 1.5–2 小時</span><span class="tag">同一建築群最容易會合</span></div>
+              <h4>Serena 獨處買衣服 × John 與 SINGYUE 館內探索</h4>
+              <p class="sum">同一建築群分頭，會合只要搭手扶梯上下樓。</p>
+              <div class="split">
+                <div class="split-pane serena">
+                  <span class="split-label">Serena 獨處逛街</span>
+                  <h5>Tower Plaza 2F 精品女裝選物</h5>
+                  <p>UNITED ARROWS Women's Store、Le Grand Closet de Parigot、Theory 與 Le Phil，再到 Buly 看香氛，以及 ÉCHIRÉ 與鈴懸挑甜點伴手禮。</p>
+                  <details class="more"><summary>查看細節與連結</summary>
+                    <div class="links">
+                      <a href="https://www.azabudai-hills.com/shop_list/0027.html" target="_blank" rel="noopener noreferrer">UA Women's ↗</a>
+                      <a href="https://www.parigot.jp/f/azabudai_hills" target="_blank" rel="noopener noreferrer">PARIGOT ↗</a>
+                    </div>
+                  </details>
+                </div>
+                <div class="split-pane john">
+                  <span class="split-label">John ＋ SINGYUE</span>
+                  <h5>館內建築群自由探索與咖啡廳休息</h5>
+                  <p>在同一建築群逛書店、甜點與景觀休息區，喝杯熱飲讓 SINGYUE 放鬆，會合很近。</p>
+                </div>
+              </div>
+            </div>
+          </section>
+          <section class="stop">
+            <span class="dot"></span>
+            <div>
+              <div class="time-row"><span class="time">17:45 – 19:30</span><span class="tag flex">彈性推薦（現場可依心情調整）</span></div>
+              <h4>Pizza 4P's Tokyo（晚餐場）或館內精選餐廳</h4>
+              <p class="sum">午餐若先吃 RACINES，晚餐可排 Pizza 4P's；中午已吃披薩，就在餐廳層慢慢用餐。</p>
+              <details class="more"><summary>查看細節與連結</summary>
+                <ul><li>Pizza 4P's 晚餐 17:00 – 22:00。館內其他餐廳多營業至 23:00。</li></ul>
+              </details>
+            </div>
+          </section>
+          <section class="stop">
+            <span class="dot"></span>
+            <div>
+              <div class="time-row"><span class="time">19:30 – 20:30</span><span class="tag">晚餐後慢慢逛</span></div>
+              <h4>館內散步與中央廣場冬夜燈景</h4>
+              <p class="sum">飯後在館內散步，到中央廣場看冬夜燈景，再從地下連通道搭日比谷線回上野飯店。</p>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section class="honest">
+        <h3>方案 C 優缺點老實說</h3>
+        <div class="honest-row pro"><strong>✔ 最大亮點</strong><p>建築與商場最新、動線寬敞，全程室內且同一建築群最容易會合，Pizza 4P's Tokyo 也是 4.8★。</p></div>
+        <div class="honest-row con"><strong>△ 誠實提醒</strong><p>繪本互動展對 8 歲的 SINGYUE 偏幼齡；館內女裝品牌比六本木和表參道少，單價也偏精品。</p></div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site">2027/1/29（五）Serena 的東京專屬日企劃 ・ John × Serena × SINGYUE</footer>
+
+  <div class="cta">
+    <div class="cta-plan"><small>目前瀏覽</small><span id="ctaLabel">方案 A｜六本木</span></div>
+    <button type="button" id="ctaBtn">選這個方案 →</button>
   </div>
-</section>
 
-<!-- 5 -->
-<section class="sec" data-sec>
-  <p class="num">05</p>
-  <h2>吃的期待</h2>
-  <p class="hint">不一定要把吃當成重點，這一區也可以全部跳過。</p>
+  <div class="sheet-backdrop" id="backdrop" hidden></div>
 
-  <div class="q" data-q="food_role" data-type="single">
-    <h3>吃東西在這一天裡，對妳來說是？</h3>
-    <div class="chips">
-      <button type="button" class="chip" data-v="這天的主角之一">這天的主角之一</button>
-      <button type="button" class="chip" data-v="有一餐好吃就好">有一餐好吃就好</button>
-      <button type="button" class="chip" data-v="配合活動順便吃">配合活動順便吃</button>
-      <button type="button" class="chip" data-v="都可以">都可以</button>
-    </div>
+  <div class="sheet" id="overviewSheet" role="dialog" aria-modal="true" aria-labelledby="overviewTitle" hidden>
+    <div class="sheet-handle"></div>
+    <button type="button" class="sheet-close" data-close aria-label="關閉">×</button>
+    <h2 id="overviewTitle">三案速覽</h2>
+    <p class="lead">點一個方案即可切換詳細行程。</p>
+    <div class="note-box">1/29 剛好碰上根津美術館、三菱一號館美術館、21_21 DESIGN SIGHT 換展休館，以下三個方案皆為 2027 年 1 月底確定開展的檔期。</div>
+    <button type="button" class="cmp" data-jump="plan-a"><strong>方案 A｜六本木 ★ 首選</strong><span>日比谷線 22–27 分・全室內好會合</span><span>森美術館＋小王子特展＋女裝與香氛＋蔦屋夜景</span></button>
+    <button type="button" class="cmp" data-jump="plan-b"><strong>方案 B｜表參道・南青山　買衣最強</strong><span>銀座線 26 分・女裝選物最豐富</span><span>表參道之丘＋まい泉本店＋TEPIA 機器人體驗</span></button>
+    <button type="button" class="cmp" data-jump="plan-c"><strong>方案 C｜麻布台之丘　最好會合</strong><span>日比谷線 22–23 分・最新室內建築群</span><span>Pizza 4P's Tokyo＋繪本互動展＋精品選物</span></button>
   </div>
 
-  <div class="q" data-q="cuisine" data-type="multi">
-    <h3>有沒有比較想吃的風格？<span class="opt">（可複選）</span></h3>
-    <div class="chips">
-      <button type="button" class="chip" data-v="日式料理、定食"><span class="ck">✓ </span>日式料理、定食</button>
-      <button type="button" class="chip" data-v="壽司、海鮮"><span class="ck">✓ </span>壽司、海鮮</button>
-      <button type="button" class="chip" data-v="蕎麥麵、烏龍麵"><span class="ck">✓ </span>蕎麥麵、烏龍麵</button>
-      <button type="button" class="chip" data-v="燒肉、肉類"><span class="ck">✓ </span>燒肉、肉類</button>
-      <button type="button" class="chip" data-v="洋食、義式、法式"><span class="ck">✓ </span>洋食、義式、法式</button>
-      <button type="button" class="chip" data-v="鍋物、暖呼呼的料理"><span class="ck">✓ </span>鍋物、暖呼呼的料理</button>
-      <button type="button" class="chip" data-v="甜點、蛋糕"><span class="ck">✓ </span>甜點、蛋糕</button>
-      <button type="button" class="chip" data-v="咖啡、茶"><span class="ck">✓ </span>咖啡、茶</button>
-      <button type="button" class="chip" data-v="居酒屋"><span class="ck">✓ </span>居酒屋</button>
-      <button type="button" class="chip" data-v="沒有特定，好吃就好"><span class="ck">✓ </span>沒有特定，好吃就好</button>
-    </div>
-    <div class="field"><input type="text" data-text="cuisine_other" placeholder="其他想吃的風格"></div>
+  <div class="sheet" id="pickSheet" role="dialog" aria-modal="true" aria-labelledby="pickTitle" hidden>
+    <div class="sheet-handle"></div>
+    <button type="button" class="sheet-close" data-close aria-label="關閉">×</button>
+    <h2 id="pickTitle">Serena 比較喜歡哪一個方案？</h2>
+    <p class="lead">選好方案，可留下小備註，再複製 LINE 回覆給 John。</p>
+    <button type="button" class="pick is-selected" data-choice="方案 A：六本木"><strong>方案 A｜六本木 ★首選</strong><span>全室內最均衡・森美術館＋小王子</span></button>
+    <button type="button" class="pick" data-choice="方案 B：表參道・南青山"><strong>方案 B｜表參道・南青山</strong><span>買衣最強・表參道之丘＋TEPIA</span></button>
+    <button type="button" class="pick" data-choice="方案 C：麻布台之丘"><strong>方案 C｜麻布台之丘</strong><span>最新空間・Pizza 4P's＋繪本展</span></button>
+    <label class="memo-label" for="memoInput">給 John 的小備註（選填）</label>
+    <input class="memo" id="memoInput" type="text" placeholder="例如：想多留一點時間逛女裝" />
+    <div class="reply" id="replyPreview">🌸 Serena 選方案 A：六本木！</div>
+    <button type="button" class="copy" id="copyBtn">複製 LINE 回覆給 John</button>
   </div>
 
-  <div class="q">
-    <h3>有沒有特別想吃、或一定要吃到的？<span class="opt">（可不填）</span></h3>
-    <textarea data-text="food_must" placeholder="店名、菜名、甜點都可以"></textarea>
+  <div class="toast" id="toast" role="status">已複製 ✓</div>
+
+  <div class="lightbox" id="lightbox" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-label="照片放大檢視">
+    <button type="button" class="lb-close" aria-label="關閉">×</button>
+    <button type="button" class="lb-prev" aria-label="上一張">‹</button>
+    <img id="lbImage" alt="" />
+    <button type="button" class="lb-next" aria-label="下一張">›</button>
+    <div class="lb-caption" id="lbCaption"></div>
   </div>
 
-  <div class="q" data-q="food_pref" data-type="multi">
-    <h3>挑餐廳時，有什麼在意的？<span class="opt">（可複選）</span></h3>
-    <div class="chips">
-      <button type="button" class="chip" data-v="評價好、不要觀光客名店"><span class="ck">✓ </span>評價好、不要觀光客名店</button>
-      <button type="button" class="chip" data-v="氣氛舒服、可以慢慢吃"><span class="ck">✓ </span>氣氛舒服、可以慢慢吃</button>
-      <button type="button" class="chip" data-v="在地老店"><span class="ck">✓ </span>在地老店</button>
-      <button type="button" class="chip" data-v="小孩也能吃"><span class="ck">✓ </span>小孩也能吃</button>
-      <button type="button" class="chip" data-v="可以先訂位、不用排隊"><span class="ck">✓ </span>可以先訂位、不用排隊</button>
-      <button type="button" class="chip" data-v="都可以"><span class="ck">✓ </span>都可以</button>
-    </div>
-  </div>
+  <script>
+    (function () {
+      const panels = document.querySelectorAll(".plan-panel");
+      const tabBtns = document.querySelectorAll(".tab-btn");
+      const ctaLabel = document.getElementById("ctaLabel");
+      const labels = {
+        "plan-a": "方案 A｜六本木",
+        "plan-b": "方案 B｜表參道・南青山",
+        "plan-c": "方案 C｜麻布台之丘"
+      };
+      const choiceByPlan = {
+        "plan-a": "方案 A：六本木",
+        "plan-b": "方案 B：表參道・南青山",
+        "plan-c": "方案 C：麻布台之丘"
+      };
+      let currentPlan = "plan-a";
+      let choice = choiceByPlan["plan-a"];
 
-  <div class="q" data-q="evening" data-type="single">
-    <h3>晚上想怎麼結束這一天？</h3>
-    <div class="chips">
-      <button type="button" class="chip" data-v="早點回去休息">早點回去休息</button>
-      <button type="button" class="chip" data-v="吃完晚餐就回去">吃完晚餐就回去</button>
-      <button type="button" class="chip" data-v="晚餐後再慢慢逛一下">晚餐後再慢慢逛一下</button>
-      <button type="button" class="chip" data-v="晚上才是重頭戲，可以晚點回來">晚上才是重頭戲，可以晚點回來</button>
-      <button type="button" class="chip" data-v="想吃宵夜">想吃宵夜</button>
-      <button type="button" class="chip" data-v="看當天狀況">看當天狀況</button>
-    </div>
-  </div>
-</section>
-
-<!-- 6 -->
-<section class="sec" data-sec>
-  <p class="num">06</p>
-  <h2>口袋名單，和不想遇到的事</h2>
-
-  <div class="q">
-    <h3>有沒有已經想去的地方？<span class="opt">（可不填）</span></h3>
-    <p class="sub">店、咖啡廳、餐廳、展覽、街區、體驗……名字、大概的描述或截圖裡的關鍵字都可以。</p>
-    <textarea data-text="wishlist" placeholder="例如：某間一直收藏的咖啡廳、某個特展"></textarea>
-  </div>
-
-  <div class="q" data-q="nogo" data-type="multi">
-    <h3>這一天，有什麼是妳不想要的？<span class="opt">（可複選）</span></h3>
-    <div class="chips">
-      <button type="button" class="chip nogo" data-v="不想排隊太久"><span class="ck">✓ </span>不想排隊太久</button>
-      <button type="button" class="chip nogo" data-v="不想走太多路"><span class="ck">✓ </span>不想走太多路</button>
-      <button type="button" class="chip nogo" data-v="不想吹冷風"><span class="ck">✓ </span>不想吹冷風</button>
-      <button type="button" class="chip nogo" data-v="不想早起"><span class="ck">✓ </span>不想早起</button>
-      <button type="button" class="chip nogo" data-v="不想趕行程"><span class="ck">✓ </span>不想趕行程</button>
-      <button type="button" class="chip nogo" data-v="不想人擠人"><span class="ck">✓ </span>不想人擠人</button>
-      <button type="button" class="chip nogo" data-v="不想一直換地方、轉車"><span class="ck">✓ </span>不想一直換地方、轉車</button>
-      <button type="button" class="chip nogo" data-v="不想太吵、太匆忙"><span class="ck">✓ </span>不想太吵、太匆忙</button>
-      <button type="button" class="chip nogo" data-v="不想一直配合別人的行程"><span class="ck">✓ </span>不想一直配合別人的行程</button>
-    </div>
-    <div class="field"><textarea data-text="nogo_other" placeholder="其他絕對不想做的事，或以前踩過的雷"></textarea></div>
-  </div>
-</section>
-
-<!-- 7 -->
-<section class="sec" data-sec>
-  <p class="num">07</p>
-  <h2>給這一天的一句話許願</h2>
-  <div class="q">
-    <p class="sub">如果只能說一句，妳希望 1/29 結束的時候，是什麼感覺？<span class="opt">（可不填）</span></p>
-    <textarea data-text="wish" placeholder="例如：希望那天可以完全不用想事情"></textarea>
-  </div>
-  <div class="q">
-    <h3>還有什麼想跟我說的？<span class="opt">（可不填）</span></h3>
-    <textarea data-text="extra" placeholder="任何補充都可以"></textarea>
-  </div>
-</section>
-
-<div class="actions">
-  <button type="button" class="btn btn-primary" id="build">整理我的專屬許願單</button>
-  <p class="fine">整理好之後會出現在下面，確認沒問題再傳給老公。</p>
-</div>
-</form>
-
-<section class="result" id="result" aria-live="polite">
-  <h2>妳的 1/29 專屬許願單</h2>
-  <p class="hint">可以先看看，想修改就往上改，再按一次「整理」。</p>
-  <pre class="summary" id="summary"></pre>
-  <div class="share">
-    <button type="button" class="btn btn-dark" id="copy">一鍵複製傳給老公</button>
-    <a class="btn btn-line" id="line" href="#" target="_blank" rel="noopener">直接用 LINE 傳送</a>
-  </div>
-  <p class="fine" style="font-size:12.5px;color:var(--ink3);margin:12px 0 0">這份問卷不會把答案傳到任何地方，只有妳按下複製或 LINE 傳送時，內容才會離開這支手機。</p>
-</section>
-
-<footer>FOR SERENA ・ 2027.01.29</footer>
-</main>
-
-<div class="toast" id="toast" role="status"></div>
-<textarea id="fallback" class="sr" aria-hidden="true" tabindex="-1"></textarea>
-
-<script>
-(function(){
-  "use strict";
-  var KEY = "serena-0129-wish-v1";
-  var state = { sel: {}, text: {}, cats: {} };
-
-  var $ = function(s, r){ return (r || document).querySelector(s); };
-  var $$ = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
-
-  function load(){
-    try { var raw = localStorage.getItem(KEY); if (raw) { var o = JSON.parse(raw); state.sel = o.sel || {}; state.text = o.text || {}; state.cats = o.cats || {}; } } catch(e){}
-  }
-  var saveTimer;
-  function save(){
-    clearTimeout(saveTimer);
-    saveTimer = setTimeout(function(){
-      try { localStorage.setItem(KEY, JSON.stringify(state)); var s = $("#saved"); if (s) s.textContent = "已自動儲存 " + new Date().toLocaleTimeString("zh-TW", {hour:"2-digit", minute:"2-digit"}); } catch(e){}
-    }, 200);
-  }
-
-  function toast(msg){
-    var t = $("#toast"); t.textContent = msg; t.classList.add("show");
-    clearTimeout(toast._h); toast._h = setTimeout(function(){ t.classList.remove("show"); }, 2600);
-  }
-
-  function renderChips(){
-    $$(".q[data-q]").forEach(function(q){
-      var k = q.getAttribute("data-q"), arr = state.sel[k] || [];
-      $$(".chip", q).forEach(function(c){
-        // only chips that are direct members of this question (not nested questions)
-        if (c.closest(".q[data-q]") !== q) return;
-        c.setAttribute("aria-pressed", arr.indexOf(c.getAttribute("data-v")) >= 0 ? "true" : "false");
-      });
-    });
-    $$(".cat").forEach(function(cat){
-      var k = cat.getAttribute("data-cat"), on = !!state.cats[k];
-      cat.classList.toggle("on", on);
-      cat.classList.toggle("open", on);
-      var h = $(".cat-head", cat);
-      h.setAttribute("aria-pressed", on ? "true" : "false");
-      h.setAttribute("aria-expanded", on ? "true" : "false");
-    });
-    $$("[data-text]").forEach(function(el){
-      var k = el.getAttribute("data-text");
-      if (el.value !== (state.text[k] || "")) el.value = state.text[k] || "";
-    });
-    updateAlone();
-    updateProgress();
-  }
-
-  function updateAlone(){
-    var arr = state.sel.company || [];
-    var show = arr.some(function(v){ return v.indexOf("Me Time") >= 0 || v.indexOf("留一段時間") >= 0 || v.indexOf("約會") >= 0; });
-    $("#aloneCond").classList.toggle("show", show);
-  }
-
-  var PROGRESS_KEYS = ["mood","energy","start","distance","inout","density","company","food_role","cuisine","food_pref","evening","nogo"];
-  var PROGRESS_TEXT = ["mood_other","wishlist","wish","food_must"];
-  function updateProgress(){
-    var done = 0, total = PROGRESS_KEYS.length + PROGRESS_TEXT.length + 1;
-    PROGRESS_KEYS.forEach(function(k){ if ((state.sel[k] || []).length) done++; });
-    PROGRESS_TEXT.forEach(function(k){ if ((state.text[k] || "").trim()) done++; });
-    if (Object.keys(state.cats).some(function(k){ return state.cats[k]; }) || (state.text.cat_other || "").trim()) done++;
-    $("#bar").style.width = Math.round(done / total * 100) + "%";
-  }
-
-  // chip clicks
-  document.addEventListener("click", function(e){
-    var chip = e.target.closest(".chip");
-    if (chip) {
-      var q = chip.closest(".q[data-q]"); if (!q) return;
-      var k = q.getAttribute("data-q"), type = q.getAttribute("data-type"), v = chip.getAttribute("data-v");
-      var arr = (state.sel[k] || []).slice();
-      var i = arr.indexOf(v);
-      if (type === "single") {
-        arr = i >= 0 ? [] : [v];
-      } else {
-        if (i >= 0) arr.splice(i, 1);
-        else {
-          var max = parseInt(q.getAttribute("data-max") || "0", 10);
-          if (max && arr.length >= max) { arr.shift(); toast("最多選 " + max + " 個，已幫妳換掉最早選的那個"); }
-          arr.push(v);
+      function activatePlan(targetId, updateHash) {
+        if (!labels[targetId]) targetId = "plan-a";
+        currentPlan = targetId;
+        panels.forEach((p) => p.classList.toggle("is-active", p.id === targetId));
+        tabBtns.forEach((b) => {
+          const active = b.dataset.target === targetId;
+          b.classList.toggle("is-active", active);
+          b.setAttribute("aria-selected", active ? "true" : "false");
+        });
+        ctaLabel.textContent = labels[targetId];
+        choice = choiceByPlan[targetId];
+        syncChoice();
+        if (updateHash && window.location.hash !== "#" + targetId) {
+          history.replaceState(null, "", "#" + targetId);
         }
       }
-      state.sel[k] = arr;
-      renderChips(); save();
-      return;
-    }
-    var head = e.target.closest(".cat-head");
-    if (head) {
-      var cat = head.closest(".cat"), ck = cat.getAttribute("data-cat");
-      state.cats[ck] = !state.cats[ck];
-      renderChips(); save();
-    }
-  });
 
-  // text inputs
-  $$("[data-text]").forEach(function(el){
-    el.addEventListener("input", function(){
-      state.text[el.getAttribute("data-text")] = el.value;
-      // typing in a category's "other" field marks nothing automatically; fine.
-      updateProgress(); save();
-    });
-  });
+      tabBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activatePlan(btn.dataset.target, true);
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      });
 
-  $("#reset").addEventListener("click", function(){
-    if (!confirm("確定要清除所有已填的內容嗎？")) return;
-    state = { sel: {}, text: {}, cats: {} };
-    try { localStorage.removeItem(KEY); } catch(e){}
-    renderChips();
-    $("#result").classList.remove("show");
-    $("#saved").textContent = "已清除，可以重新填寫";
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  });
+      const backdrop = document.getElementById("backdrop");
+      const overviewSheet = document.getElementById("overviewSheet");
+      const pickSheet = document.getElementById("pickSheet");
+      function openSheet(sheet) {
+        [overviewSheet, pickSheet].forEach((s) => {
+          s.classList.remove("is-open");
+          s.hidden = true;
+        });
+        backdrop.hidden = false;
+        backdrop.classList.add("is-open");
+        sheet.hidden = false;
+        requestAnimationFrame(() => sheet.classList.add("is-open"));
+        document.body.style.overflow = "hidden";
+      }
+      function closeSheets() {
+        [overviewSheet, pickSheet].forEach((s) => {
+          s.classList.remove("is-open");
+          s.hidden = true;
+        });
+        backdrop.classList.remove("is-open");
+        backdrop.hidden = true;
+        document.body.style.overflow = "";
+      }
+      document.getElementById("overviewBtn").addEventListener("click", () => openSheet(overviewSheet));
+      document.getElementById("ctaBtn").addEventListener("click", () => openSheet(pickSheet));
+      backdrop.addEventListener("click", closeSheets);
+      document.querySelectorAll("[data-close]").forEach((btn) => btn.addEventListener("click", closeSheets));
+      document.querySelectorAll("[data-jump]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activatePlan(btn.dataset.jump, true);
+          closeSheets();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      });
 
-  // ---------- summary ----------
-  var CAT_LABEL = { rest:"休息、放鬆、照顧自己", food:"吃東西", art:"藝文、展覽、文化", walk:"散步、街區、風景", shop:"逛逛、選物", family:"全家一起的新鮮體驗", other:"其他" };
-  var CAT_SUB = { rest:"rest_sub", food:"food_sub", art:"art_sub", walk:"walk_sub", shop:"shop_sub", family:"family_sub" };
-  var CAT_OTHER = { rest:"rest_other", food:"food_cat_other", art:"art_other", walk:"walk_other", shop:"shop_other", family:"family_other", other:"cat_other" };
+      const memoInput = document.getElementById("memoInput");
+      const replyPreview = document.getElementById("replyPreview");
+      function buildReplyText() {
+        const memo = memoInput.value.trim();
+        return memo ? "🌸 Serena 選" + choice + "！\n備註：" + memo : "🌸 Serena 選" + choice + "！";
+      }
+      function syncChoice() {
+        document.querySelectorAll(".pick").forEach((btn) => {
+          btn.classList.toggle("is-selected", btn.dataset.choice === choice);
+        });
+        replyPreview.textContent = buildReplyText();
+      }
+      document.querySelectorAll(".pick").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          choice = btn.dataset.choice;
+          syncChoice();
+        });
+      });
+      memoInput.addEventListener("input", syncChoice);
 
-  function sel(k){ return (state.sel[k] || []).filter(Boolean); }
-  function txt(k){ return (state.text[k] || "").trim(); }
-  function joinSel(k, extraKey){
-    var a = sel(k).slice(); if (extraKey && txt(extraKey)) a.push(txt(extraKey));
-    return a.join("、");
-  }
+      const toast = document.getElementById("toast");
+      document.getElementById("copyBtn").addEventListener("click", async () => {
+        const text = buildReplyText();
+        let ok = false;
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(text);
+            ok = true;
+          }
+        } catch (e) {}
+        if (!ok) {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          try { ok = document.execCommand("copy"); } catch (e) {}
+          document.body.removeChild(ta);
+        }
+        toast.textContent = ok ? "已複製 ✓" : "請長按上方文字複製給 John";
+        toast.classList.add("is-on");
+        setTimeout(() => toast.classList.remove("is-on"), 1800);
+      });
 
-  function buildSummary(){
-    var L = [];
-    L.push("🌸 我的 1/29 東京專屬日．許願單");
-    L.push("2027/1/29（五）");
-    var any = false;
-    function add(title, lines){
-      lines = lines.filter(function(x){ return x && x.trim(); });
-      if (!lines.length) return;
-      any = true;
-      L.push(""); L.push("【" + title + "】");
-      lines.forEach(function(x){ L.push(x); });
-    }
-    function kv(label, val){ return val ? "・" + label + "：" + val : ""; }
+      function visibleCards(rail) {
+        return Array.from(rail.querySelectorAll(".rail-card")).filter((c) => !c.classList.contains("is-hidden"));
+      }
+      function updateCounter(rail) {
+        const cards = visibleCards(rail);
+        if (!cards.length) return;
+        const left = rail.scrollLeft;
+        let idx = 0;
+        let best = Infinity;
+        cards.forEach((card, i) => {
+          const d = Math.abs(card.offsetLeft - rail.offsetLeft - left);
+          if (d < best) { best = d; idx = i; }
+        });
+        const head = rail.closest(".block").querySelector("[data-counter], [data-shop-counter]");
+        if (head) head.textContent = (idx + 1) + " / " + cards.length;
+      }
+      document.querySelectorAll("[data-rail], [data-shop-rail]").forEach((rail) => {
+        rail.addEventListener("scroll", () => updateCounter(rail), { passive: true });
+        const head = rail.closest(".block");
+        head.querySelector("[data-rail-prev]")?.addEventListener("click", () => {
+          rail.scrollBy({ left: -Math.max(240, rail.clientWidth * 0.7), behavior: "smooth" });
+        });
+        head.querySelector("[data-rail-next]")?.addEventListener("click", () => {
+          rail.scrollBy({ left: Math.max(240, rail.clientWidth * 0.7), behavior: "smooth" });
+        });
+      });
 
-    add("這一天最想要的樣子", [joinSel("mood", "mood_other")]);
+      document.querySelectorAll(".shop-block").forEach((block) => {
+        const rail = block.querySelector("[data-shop-rail]");
+        const chips = block.querySelector("[data-chips]");
+        const cats = ["全部"];
+        rail.querySelectorAll(".shop-card").forEach((card) => {
+          if (!cats.includes(card.dataset.cat)) cats.push(card.dataset.cat);
+        });
+        cats.forEach((cat, i) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "chip" + (i === 0 ? " is-active" : "");
+          btn.textContent = cat;
+          btn.dataset.cat = cat;
+          btn.addEventListener("click", () => {
+            chips.querySelectorAll(".chip").forEach((c) => c.classList.toggle("is-active", c === btn));
+            rail.querySelectorAll(".shop-card").forEach((card) => {
+              card.classList.toggle("is-hidden", cat !== "全部" && card.dataset.cat !== cat);
+            });
+            rail.scrollTo({ left: 0 });
+            updateCounter(rail);
+          });
+          chips.appendChild(btn);
+        });
+        const expand = block.querySelector("[data-expand]");
+        expand.addEventListener("click", () => {
+          const on = rail.classList.toggle("is-expanded");
+          expand.textContent = on ? "收合成滑動" : "展開全部";
+        });
+      });
 
-    add("節奏與體力", [
-      kv("體力", joinSel("energy")),
-      kv("幾點出門", joinSel("start")),
-      kv("願意搭車的距離", joinSel("distance")),
-      kv("室內／戶外", joinSel("inout")),
-      kv("行程密度", joinSel("density"))
-    ]);
+      const lightbox = document.getElementById("lightbox");
+      const lbImage = document.getElementById("lbImage");
+      const lbCaption = document.getElementById("lbCaption");
+      let lbItems = [];
+      let lbIndex = 0;
+      function collectItems(img) {
+        const panel = img.closest(".plan-panel") || document;
+        return Array.from(panel.querySelectorAll("img")).filter((el) => {
+          if (!(el.getAttribute("src") || "").startsWith("images/")) return false;
+          const card = el.closest(".shop-card");
+          return !card || !card.classList.contains("is-hidden");
+        });
+      }
+      function showLightbox(index) {
+        if (!lbItems.length) return;
+        lbIndex = (index + lbItems.length) % lbItems.length;
+        const item = lbItems[lbIndex];
+        lbImage.src = item.currentSrc || item.src;
+        lbImage.alt = item.alt || "";
+        const cap = item.closest("figure")?.querySelector("figcaption strong");
+        lbCaption.textContent = (cap ? cap.textContent : item.alt) + "　" + (lbIndex + 1) + " / " + lbItems.length;
+        lightbox.hidden = false;
+        lightbox.classList.add("is-open");
+        lightbox.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+      }
+      function closeLightbox() {
+        lightbox.classList.remove("is-open");
+        lightbox.hidden = true;
+        lightbox.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+      }
+      document.querySelectorAll(".plan-panel img").forEach((img) => {
+        if (!(img.getAttribute("src") || "").startsWith("images/")) return;
+        img.addEventListener("click", () => {
+          lbItems = collectItems(img);
+          showLightbox(lbItems.indexOf(img));
+        });
+      });
+      lightbox.querySelector(".lb-close").addEventListener("click", closeLightbox);
+      lightbox.querySelector(".lb-prev").addEventListener("click", (e) => { e.stopPropagation(); showLightbox(lbIndex - 1); });
+      lightbox.querySelector(".lb-next").addEventListener("click", (e) => { e.stopPropagation(); showLightbox(lbIndex + 1); });
+      lightbox.addEventListener("click", (e) => { if (e.target === lightbox) closeLightbox(); });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          if (lightbox.classList.contains("is-open")) closeLightbox();
+          else closeSheets();
+        }
+        if (!lightbox.classList.contains("is-open")) return;
+        if (e.key === "ArrowLeft") showLightbox(lbIndex - 1);
+        if (e.key === "ArrowRight") showLightbox(lbIndex + 1);
+      });
+      let touchX = null;
+      lightbox.addEventListener("touchstart", (e) => { touchX = e.changedTouches[0].clientX; }, { passive: true });
+      lightbox.addEventListener("touchend", (e) => {
+        if (touchX == null) return;
+        const dx = e.changedTouches[0].clientX - touchX;
+        if (Math.abs(dx) > 40) showLightbox(lbIndex + (dx < 0 ? 1 : -1));
+        touchX = null;
+      }, { passive: true });
 
-    var comp = [joinSel("company", "company_other")];
-    var al = $("#aloneCond").classList.contains("show");
-    if (al) { comp.push(kv("自己的時間長度", joinSel("alone_len"))); comp.push(kv("自己的時間時段", joinSel("alone_when"))); }
-    add("想和誰一起", comp);
-
-    var catLines = [];
-    Object.keys(CAT_LABEL).forEach(function(c){
-      if (!state.cats[c]) return;
-      var subs = CAT_SUB[c] ? sel(CAT_SUB[c]).slice() : [];
-      if (txt(CAT_OTHER[c])) subs.push(txt(CAT_OTHER[c]));
-      catLines.push("・" + CAT_LABEL[c] + (subs.length ? "：" + subs.join("、") : ""));
-    });
-    if (!state.cats.other && txt("cat_other")) catLines.push("・其他：" + txt("cat_other"));
-    add("感興趣的類型", catLines);
-
-    add("吃的期待", [
-      kv("吃在這天的角色", joinSel("food_role")),
-      kv("想吃的風格", joinSel("cuisine", "cuisine_other")),
-      kv("特別想吃", txt("food_must")),
-      kv("挑餐廳在意", joinSel("food_pref")),
-      kv("晚上怎麼結束", joinSel("evening"))
-    ]);
-
-    add("口袋名單", [txt("wishlist")]);
-    add("不想要的事", [joinSel("nogo"), txt("nogo_other")]);
-    add("一句話許願", [txt("wish")]);
-    add("其他想說的", [txt("extra")]);
-
-    if (!any) { L.push(""); L.push("（還沒有填任何內容）"); }
-    return L.join("\n");
-  }
-
-  var currentSummary = "";
-  $("#build").addEventListener("click", function(){
-    currentSummary = buildSummary();
-    $("#summary").textContent = currentSummary;
-    $("#line").href = "https://line.me/R/share?text=" + encodeURIComponent(currentSummary);
-    var r = $("#result"); r.classList.add("show");
-    setTimeout(function(){ r.scrollIntoView({ behavior: "smooth", block: "start" }); }, 30);
-  });
-
-  function fallbackCopy(text){
-    var ta = $("#fallback");
-    ta.value = text; ta.classList.remove("sr");
-    ta.style.position = "fixed"; ta.style.top = "0"; ta.style.left = "0"; ta.style.opacity = "0";
-    ta.removeAttribute("aria-hidden");
-    ta.focus(); ta.select(); ta.setSelectionRange(0, text.length);
-    var ok = false;
-    try { ok = document.execCommand("copy"); } catch(e){ ok = false; }
-    ta.classList.add("sr"); ta.style.opacity = ""; ta.removeAttribute("style");
-    return ok;
-  }
-
-  $("#copy").addEventListener("click", function(){
-    var text = currentSummary || buildSummary();
-    function done(ok){
-      if (ok) toast("已複製！打開 LINE 貼給老公就可以了 💌");
-      else { fallbackSelectSummary(); toast("無法自動複製，請長按下面的許願單手動複製"); }
-    }
-    if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
-      navigator.clipboard.writeText(text).then(function(){ done(true); }, function(){ done(fallbackCopy(text)); });
-    } else {
-      done(fallbackCopy(text));
-    }
-  });
-
-  function fallbackSelectSummary(){
-    var el = $("#summary");
-    try {
-      var range = document.createRange(); range.selectNodeContents(el);
-      var s = window.getSelection(); s.removeAllRanges(); s.addRange(range);
-    } catch(e){}
-  }
-
-  load();
-  renderChips();
-})();
-</script>
+      const initialHash = window.location.hash.replace("#", "");
+      if (labels[initialHash]) activatePlan(initialHash, false);
+      else syncChoice();
+      window.addEventListener("hashchange", () => {
+        const h = window.location.hash.replace("#", "");
+        if (labels[h]) activatePlan(h, false);
+      });
+    })();
+  </script>
 </body>
 </html>
