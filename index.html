@@ -820,7 +820,17 @@
     .detail-kicker { color: var(--accent-dark); font-size: 12px; font-weight: 700; letter-spacing: .08em; }
     .detail-wrap h1 { font-family: var(--serif); font-size: 28px; line-height: 1.3; margin: 6px 0 8px; }
     .detail-lead { color: var(--ink-soft); margin: 0 0 14px; }
-    .detail-cover { width: 100%; border-radius: 18px; display: block; aspect-ratio: 4/3; object-fit: cover; background: #eee; cursor: zoom-in; }
+    .detail-hero {
+      display: flex; overflow-x: auto; scroll-snap-type: x mandatory;
+      border-radius: 18px; background: #eee; -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .detail-hero::-webkit-scrollbar { display: none; }
+    .detail-hero img {
+      flex: 0 0 100%; width: 100%; scroll-snap-align: start;
+      aspect-ratio: 4/3; object-fit: cover; display: block; cursor: zoom-in; background: #eee;
+    }
+    .hero-caption { margin: 8px 2px 0; color: var(--ink-muted); font-size: 12px; font-weight: 700; }
     .gallery-swipe {
       display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory;
       margin: 12px -16px 0; padding: 0 16px 6px; -webkit-overflow-scrolling: touch;
@@ -1713,7 +1723,8 @@
           '<p class="detail-kicker">' + esc(planName[d.plan]) + " · " + esc(d.cat) + "</p>" +
           "<h1>" + esc(d.name) + "</h1>" +
           '<p class="detail-lead">' + esc(d.place) + "</p>" +
-          '<img class="detail-cover" src="' + imgs[0] + '" alt="' + esc(d.name) + '" data-zoom="0" />' +
+          '<div class="detail-hero" id="detailHero">' + imgs.map(function (src, i) { return '<img src="' + src + '" alt="' + esc(d.name) + ' 照片 ' + (i+1) + '" data-hero="' + i + '" />'; }).join("") + "</div>" +
+          '<p class="hero-caption" id="heroCaption">照片 1 / ' + imgs.length + "</p>" +
           '<div class="gallery-swipe" id="gallerySwipe">' + swipe + "</div>" +
           '<div class="thumb-strip" id="thumbStrip">' + thumbs + "</div>" +
           '<section class="detail-sec"><h2>氛圍與故事</h2><p>' + esc(d.story) + "</p></section>" +
@@ -1730,23 +1741,87 @@
             '<button type="button" data-go="' + prev + '" ' + (prev ? "" : "disabled") + "><small>上一項</small>" + (prev ? esc(prevName) : "—") + "</button>" +
             '<button type="button" data-go="' + next + '" ' + (next ? "" : "disabled") + ' style="text-align:right"><small>下一項</small>' + (next ? esc(nextName) : "—") + "</button>" +
           "</div>";
-        detailBody.querySelectorAll("[data-zoom]").forEach(function (img) {
-          img.addEventListener("click", function () {
-            lbItems = Array.from(detailBody.querySelectorAll(".gallery-swipe img"));
-            showLightbox(Number(img.dataset.zoom));
-          });
-        });
+        const hero = document.getElementById("detailHero");
         const swipeEl = document.getElementById("gallerySwipe");
-        document.getElementById("thumbStrip").querySelectorAll("[data-thumb]").forEach(function (btn) {
-          btn.addEventListener("click", function () {
-            const i = Number(btn.dataset.thumb);
-            const target = swipeEl.children[i];
-            if (target) swipeEl.scrollTo({ left: target.offsetLeft - swipeEl.offsetLeft, behavior: "smooth" });
-            document.getElementById("thumbStrip").querySelectorAll("button").forEach(function (b) {
-              b.classList.toggle("is-active", b === btn);
-            });
+        const caption = document.getElementById("heroCaption");
+        let photoIndex = 0;
+        let heroTapX = null;
+        let heroTapY = null;
+        let heroMoved = false;
+
+        let lockUntil = 0;
+        function scrollChild(scroller, i, smooth) {
+          const target = scroller.children[i];
+          if (!target) return;
+          const left = target.getBoundingClientRect().left - scroller.getBoundingClientRect().left + scroller.scrollLeft;
+          scroller.scrollTo({ left: left, behavior: smooth ? "smooth" : "auto" });
+        }
+        function setActivePhoto(i, source) {
+          if (i < 0 || i >= imgs.length) return;
+          photoIndex = i;
+          document.getElementById("thumbStrip").querySelectorAll("[data-thumb]").forEach(function (b) {
+            b.classList.toggle("is-active", Number(b.dataset.thumb) === i);
+          });
+          if (caption) caption.textContent = "照片 " + (i + 1) + " / " + imgs.length;
+          if (source !== "hero") {
+            lockUntil = Date.now() + 700;
+            scrollChild(hero, i, true);
+          }
+          if (source !== "swipe") {
+            scrollChild(swipeEl, i, true);
+          }
+        }
+        function nearestIndex(scroller) {
+          const kids = Array.from(scroller.children);
+          let best = 0;
+          let dist = Infinity;
+          kids.forEach(function (kid, i) {
+            const d = Math.abs((kid.getBoundingClientRect().left - scroller.getBoundingClientRect().left + scroller.scrollLeft) - scroller.scrollLeft);
+            if (d < dist) { dist = d; best = i; }
+          });
+          return best;
+        }
+        hero.addEventListener("scroll", function () {
+          if (Date.now() < lockUntil) return;
+          const i = nearestIndex(hero);
+          if (i !== photoIndex) setActivePhoto(i, "hero");
+        }, { passive: true });
+        swipeEl.addEventListener("scroll", function () {
+          if (Date.now() < lockUntil) return;
+          const i = nearestIndex(swipeEl);
+          if (i !== photoIndex) setActivePhoto(i, "swipe");
+        }, { passive: true });
+
+        hero.querySelectorAll("img").forEach(function (img) {
+          img.addEventListener("pointerdown", function (e) {
+            heroTapX = e.clientX;
+            heroTapY = e.clientY;
+            heroMoved = false;
+          });
+          img.addEventListener("pointermove", function (e) {
+            if (heroTapX == null) return;
+            if (Math.abs(e.clientX - heroTapX) > 8 || Math.abs(e.clientY - heroTapY) > 8) heroMoved = true;
+          });
+          img.addEventListener("click", function () {
+            if (heroMoved) return;
+            lbItems = Array.from(hero.querySelectorAll("img"));
+            showLightbox(photoIndex);
           });
         });
+
+        swipeEl.querySelectorAll("img").forEach(function (img) {
+          img.addEventListener("click", function () {
+            setActivePhoto(Number(img.dataset.zoom), "thumb");
+          });
+        });
+
+        document.getElementById("thumbStrip").querySelectorAll("[data-thumb]").forEach(function (btn) {
+          btn.addEventListener("click", function (e) {
+            e.preventDefault();
+            setActivePhoto(Number(btn.dataset.thumb), "thumb");
+          });
+        });
+
         detailBody.querySelectorAll("[data-go]").forEach(function (btn) {
           btn.addEventListener("click", function () {
             const go = btn.dataset.go;
